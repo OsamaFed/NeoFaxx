@@ -6,7 +6,7 @@ import "./globals.css";
 import { getLocale } from "@/lib/i18n/locale";
 import { t } from "@/lib/i18n/dictionary";
 import { AppShell } from "@/components/providers/AppShell";
-import { ACCESS_TOKEN_COOKIE, REFRESH_TOKEN_COOKIE } from "@/lib/sessionConstants";
+import { ACCESS_TOKEN_COOKIE, REFRESH_TOKEN_COOKIE } from "@/lib/server/sessionConstants";
 import { SEO_KEYWORDS, SITE_NAME, absoluteUrl, shareImagePath, siteUrl } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {

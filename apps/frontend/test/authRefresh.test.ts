@@ -6,7 +6,7 @@ import {
   runSessionProbe,
   shouldClearSession,
   type ProbeResponse,
-} from "../lib/authRefresh.ts";
+} from "../lib/server/authRefresh.ts";
 
 function reply(status: number, body?: unknown): ProbeResponse {
   return { status, json: async () => body };

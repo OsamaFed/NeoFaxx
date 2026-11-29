@@ -7,7 +7,7 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import { toast } from "@/components/ui/toast";
 import { NumericInput, type NumericValue } from "@/components/ui/NumericInput";
 import { MAX_CALORIES } from "@/lib/limits";
-import { goalsOverLimit, validateGoals } from "@/lib/goalsValidation";
+import { goalsOverLimit, validateGoals } from "@/lib/validation/goalsValidation";
 import { translateServerError } from "@/lib/i18n/serverErrors";
 import { Button } from "@/components/ui/button";
 import { AuthLoader } from "@/components/auth/AuthLoader";
@@ -19,7 +19,7 @@ import {
   percentFromGramsFor,
   toNumber,
   type MacroPercentages,
-} from "@/lib/macros";
+} from "@/lib/nutrition/macros";
 
 export function GoalsForm({ goals }: { goals: Goals | null }) {
   const { t, locale } = useLocale();

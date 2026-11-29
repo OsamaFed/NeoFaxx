@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { NumericInput, type NumericValue } from "@/components/ui/NumericInput";
 import { exceedsMax, MAX_CALORIES, MAX_MACRO_GRAMS } from "@/lib/limits";
 import { MealMismatchDialog } from "@/components/meals/MealMismatchDialog";
-import { useMealConsistencyGate } from "@/lib/useMealConsistencyGate";
+import { useMealConsistencyGate } from "@/lib/hooks/useMealConsistencyGate";
 import { useLocale } from "@/components/providers/LocaleProvider";
 
 export function QuickAddForm({

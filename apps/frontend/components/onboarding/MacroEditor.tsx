@@ -6,11 +6,11 @@ import { CheckIcon, ChevronLeft, ChevronRight, XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NumericInput, type NumericValue } from "@/components/ui/NumericInput";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { WheelPicker, WheelPickerWrapper, type WheelPickerOption } from "@/components/wheel-picker";
+import { WheelPicker, WheelPickerWrapper, type WheelPickerOption } from "@/components/ui/wheel-picker";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { localizeDigits } from "@/lib/i18n/dictionary";
 import { exceedsMax, MAX_MACRO_GRAMS } from "@/lib/limits";
-import { macroFixMessage } from "@/lib/macroMatch";
+import { macroFixMessage } from "@/lib/nutrition/macroMatch";
 import {
   MACRO_KEYS,
   gramsFor,
@@ -20,7 +20,7 @@ import {
   toNumber,
   type MacroKey,
   type MacroPercentages,
-} from "@/lib/macros";
+} from "@/lib/nutrition/macros";
 import { cn } from "@/lib/utils";
 
 type Mode = "pct" | "grams";

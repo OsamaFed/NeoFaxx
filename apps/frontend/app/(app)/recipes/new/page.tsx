@@ -1,6 +1,6 @@
 import { RecipeBuilder } from "@/components/recipes/RecipeBuilder";
-import { requireGoals } from "@/lib/requireGoals";
-import { getSelectedDate, getTodayDateString } from "@/lib/session";
+import { requireGoals } from "@/lib/server/requireGoals";
+import { getSelectedDate, getTodayDateString } from "@/lib/server/session";
 import { getLocalDateString, isDateString } from "@/lib/utils";
 
 export default async function NewRecipePage({ searchParams }: {

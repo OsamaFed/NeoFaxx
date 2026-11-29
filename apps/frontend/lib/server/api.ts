@@ -1,9 +1,9 @@
 import "server-only";
 
 import { cookies } from "next/headers";
-import { deleteSessionCookieIfMatches, getToken, setSessionCookie } from "@/lib/session";
-import { classifyRefreshResponse, refreshRequestInit, type RefreshTokens } from "@/lib/authRefresh";
-import { REFRESH_TOKEN_COOKIE, apiBaseUrl } from "@/lib/sessionConstants";
+import { deleteSessionCookieIfMatches, getToken, setSessionCookie } from "@/lib/server/session";
+import { classifyRefreshResponse, refreshRequestInit, type RefreshTokens } from "@/lib/server/authRefresh";
+import { REFRESH_TOKEN_COOKIE, apiBaseUrl } from "@/lib/server/sessionConstants";
 
 const API_URL = apiBaseUrl();
 

@@ -5,8 +5,8 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import * as React from "react";
 import ts from "typescript";
-import * as recipes from "../lib/recipes.ts";
-import * as consistency from "../lib/mealConsistency.ts";
+import * as recipes from "../lib/nutrition/recipes.ts";
+import * as consistency from "../lib/nutrition/mealConsistency.ts";
 import { isDateString } from "../lib/utils.ts";
 import { localizeDigits } from "../lib/i18n/dictionary.ts";
 
@@ -56,8 +56,8 @@ function builder(recipe?: recipes.Recipe, targetDate = "2026-11-10") {
     "@/components/ui/toast": { toast: { success: () => {} } },
     "@/components/recipes/IngredientEditor": { IngredientEditor: "ingredient-editor" },
     "@/components/recipes/RecipeNutrition": { RecipeNutrition: "nutrition" },
-    "@/lib/recipes": recipes,
-    "@/lib/mealConsistency": consistency,
+    "@/lib/nutrition/recipes": recipes,
+    "@/lib/nutrition/mealConsistency": consistency,
     "@/lib/utils": { isDateString },
     "@/lib/i18n/dictionary": { localizeDigits },
   };

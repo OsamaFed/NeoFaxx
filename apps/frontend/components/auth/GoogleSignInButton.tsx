@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { signInWithGoogle } from "@/actions/auth"
-import { StatefulButton } from "@/components/motion/button"
+import { StatefulButton } from "@/components/ui/motion/button"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"

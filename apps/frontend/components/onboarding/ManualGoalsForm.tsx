@@ -19,8 +19,8 @@ import {
   gramsFor,
   toNumber,
   type MacroPercentages,
-} from "@/lib/macros"
-import { goalsOverLimit, parseGoalFormData, validateGoals } from "@/lib/goalsValidation"
+} from "@/lib/nutrition/macros"
+import { goalsOverLimit, parseGoalFormData, validateGoals } from "@/lib/validation/goalsValidation"
 import { translateServerError } from "@/lib/i18n/serverErrors"
 
 export default function ManualGoalsForm() {

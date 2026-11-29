@@ -5,7 +5,7 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import * as React from "react";
 import ts from "typescript";
-import * as recipes from "../lib/recipes.ts";
+import * as recipes from "../lib/nutrition/recipes.ts";
 import * as limits from "../lib/limits.ts";
 
 const require = createRequire(import.meta.url);
@@ -35,7 +35,7 @@ function editor(ingredient?: recipes.RecipeIngredient) {
     "@/components/ui/NumericInput": { NumericInput: "numeric" },
     "@/components/ui/sheet": { Sheet: "sheet", SheetContent: "section", SheetHeader: "header", SheetTitle: "h2", SheetDescription: "p" },
     "@/components/providers/LocaleProvider": { useLocale: () => ({ t: (key: string) => key }) },
-    "@/lib/recipes": recipes, "@/lib/limits": limits,
+    "@/lib/nutrition/recipes": recipes, "@/lib/limits": limits,
   };
   const { outputText } = ts.transpileModule(readFileSync(new URL("../components/recipes/IngredientEditor.tsx", import.meta.url), "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },

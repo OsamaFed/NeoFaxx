@@ -1,7 +1,7 @@
 "use server";
 
-import { fetchApi, readApiData } from "@/lib/api";
-import { GOAL_VIEW_PATHS, revalidatePaths } from "@/lib/actionHelpers";
+import { fetchApi, readApiData } from "@/lib/server/api";
+import { GOAL_VIEW_PATHS, revalidatePaths } from "@/lib/server/actionHelpers";
 import { toErrorMessage } from "@/lib/utils";
 
 export type Goals = {

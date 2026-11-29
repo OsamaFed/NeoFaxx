@@ -5,7 +5,7 @@ import {
   buildCorrectionSuggestions,
   classifyMealConsistency,
   normalizeMealValues,
-} from "../lib/mealConsistency.ts";
+} from "../lib/nutrition/mealConsistency.ts";
 import {
   CONSISTENCY_VECTORS,
   SUGGESTION_VECTORS,

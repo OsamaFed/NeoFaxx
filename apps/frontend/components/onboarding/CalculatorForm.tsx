@@ -16,10 +16,10 @@ import { localizeDigits, type TranslationKey } from "@/lib/i18n/dictionary"
 import { translateServerError } from "@/lib/i18n/serverErrors"
 import { savePendingGoals } from "@/lib/onboarding"
 import { MAX_CALORIES } from "@/lib/limits"
-import { gramsFor, type MacroPercentages } from "@/lib/macros"
-import { goalsOverLimit, parseGoalFormData, validateGoals } from "@/lib/goalsValidation"
+import { gramsFor, type MacroPercentages } from "@/lib/nutrition/macros"
+import { goalsOverLimit, parseGoalFormData, validateGoals } from "@/lib/validation/goalsValidation"
 import { MacroEditor } from "@/components/onboarding/MacroEditor"
-import { MACRO_SPLITS, splitToPercentages, type MacroSplitId } from "@/lib/macroSplits"
+import { MACRO_SPLITS, splitToPercentages, type MacroSplitId } from "@/lib/nutrition/macroSplits"
 
 type State = {
   result?: { bmr: number; tdee: number }

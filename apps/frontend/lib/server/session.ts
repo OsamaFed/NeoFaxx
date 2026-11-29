@@ -7,9 +7,9 @@ import {
   runSessionProbe,
   shouldClearSession,
   type SessionState,
-} from "@/lib/authRefresh";
-import { CLIENT_DATE_COOKIE } from "@/lib/clientDate";
-import { decodeSelectedDate, SELECTED_DATE_COOKIE } from "@/lib/selectedDate";
+} from "@/lib/server/authRefresh";
+import { CLIENT_DATE_COOKIE } from "@/lib/date/clientDate";
+import { decodeSelectedDate, SELECTED_DATE_COOKIE } from "@/lib/date/selectedDate";
 import {
   ACCESS_TOKEN_COOKIE,
   ACCESS_TOKEN_MAX_AGE,
@@ -17,7 +17,7 @@ import {
   REFRESH_TOKEN_MAX_AGE,
   SESSION_COOKIE_OPTIONS,
   apiBaseUrl,
-} from "@/lib/sessionConstants";
+} from "@/lib/server/sessionConstants";
 
 const API_URL = apiBaseUrl();
 
@@ -74,7 +74,7 @@ const verifySessionImpl = async (): Promise<"authenticated" | "rejected" | "unre
   return "rejected";
 };
 
-export type { SessionState } from "@/lib/authRefresh";
+export type { SessionState } from "@/lib/server/authRefresh";
 
 // Render cannot write cookies. "refreshable" sends the layout to /session-expired,
 // which replays the refresh within the API's grace window and persists the pair.

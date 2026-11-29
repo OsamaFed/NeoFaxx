@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { isValidContactInput } from "../lib/contactValidation.ts";
+import { isValidContactInput } from "../lib/validation/contactValidation.ts";
 
 test("contact form validation rejects missing or oversized fields and accepts valid input", () => {
   const valid = { name: "Alex", email: "alex@example.com", message: "Hello" };

@@ -1,12 +1,12 @@
 "use server";
 
-import { fetchApi, readApiData } from "@/lib/api";
-import { actionFailure, MEAL_VIEW_PATHS, revalidatePaths } from "@/lib/actionHelpers";
+import { fetchApi, readApiData } from "@/lib/server/api";
+import { actionFailure, MEAL_VIEW_PATHS, revalidatePaths } from "@/lib/server/actionHelpers";
 import { getLocalDateString, toErrorMessage } from "@/lib/utils";
-import { MICRONUTRIENT_FIELDS } from "@/lib/micronutrients";
-import type { MealConsistency } from "@/lib/mealConsistency";
-import type { ServingUnit } from "@/lib/mealServing";
-import type { RecipeIngredient } from "@/lib/recipes";
+import { MICRONUTRIENT_FIELDS } from "@/lib/nutrition/micronutrients";
+import type { MealConsistency } from "@/lib/nutrition/mealConsistency";
+import type { ServingUnit } from "@/lib/nutrition/mealServing";
+import type { RecipeIngredient } from "@/lib/nutrition/recipes";
 
 export type MealActionState = {
   success?: boolean;

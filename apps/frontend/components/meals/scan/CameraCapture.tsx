@@ -7,8 +7,8 @@ import { scanFoodImage, type ScanResult } from "@/actions/food";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { translateServerError } from "@/lib/i18n/serverErrors";
-import { ScanProgressSheet } from "@/components/meals/ScanProgressSheet";
-import { ScanGuide } from "@/components/meals/ScanGuide";
+import { ScanProgressSheet } from "@/components/meals/scan/ScanProgressSheet";
+import { ScanGuide } from "@/components/meals/scan/ScanGuide";
 
 const MAX_DIMENSION = 1600;
 const JPEG_QUALITY = 0.82;

@@ -11,7 +11,7 @@ import {
   SUGGESTED_GOALS,
   SUGGESTED_GOALS_CALORIES,
   SUGGESTED_MACRO_PERCENTAGES,
-} from "@/lib/macros"
+} from "@/lib/nutrition/macros"
 import { savePendingGoals } from "@/lib/onboarding"
 import { translateServerError } from "@/lib/i18n/serverErrors"
 

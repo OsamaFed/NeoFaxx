@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { localizeDigits } from "@/lib/i18n/dictionary";
-import { MACRO_SPLITS, roundGrams, type MacroSplitId } from "@/lib/macroSplits";
+import { MACRO_SPLITS, roundGrams, type MacroSplitId } from "@/lib/nutrition/macroSplits";
 import { cn } from "@/lib/utils";
 
 export const selectClassName =

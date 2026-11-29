@@ -1,4 +1,4 @@
-import type { MacroPercentages } from "@/lib/macros";
+import type { MacroPercentages } from "@/lib/nutrition/macros";
 
 export type MacroSplitId = "balanced" | "lowFat" | "highProtein" | "lowerCarb";
 

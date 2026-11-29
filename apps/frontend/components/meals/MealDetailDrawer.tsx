@@ -16,8 +16,8 @@ import { MealMismatchDialog } from "@/components/meals/MealMismatchDialog";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { localizeDigits } from "@/lib/i18n/dictionary";
 import { formatDetailedDate, formatMealTime } from "@/lib/utils";
-import { normalizeMealValues } from "@/lib/mealConsistency";
-import { recipeErrorKey } from "@/lib/recipes";
+import { normalizeMealValues } from "@/lib/nutrition/mealConsistency";
+import { recipeErrorKey } from "@/lib/nutrition/recipes";
 import { translateServerError } from "@/lib/i18n/serverErrors";
 
 export function MealDetailDrawer({

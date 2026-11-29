@@ -25,7 +25,7 @@ function loadModule<T>(file: string, mocks: Record<string, unknown>, jsx = false
   return exports as T;
 }
 
-type Macros = typeof import("../lib/macros.ts");
+type Macros = typeof import("../lib/nutrition/macros.ts");
 type Goals = Record<"calories" | "protein" | "carbs" | "fat", number>;
 
 const EXPECTED: Goals = { calories: 2000, protein: 150, carbs: 200, fat: 67 };
@@ -36,7 +36,7 @@ function plain<T>(value: T): T {
 }
 
 function loadMacros(): Macros {
-  return loadModule<Macros>("../lib/macros.ts", {
+  return loadModule<Macros>("../lib/nutrition/macros.ts", {
     "@/lib/limits": { MAX_MACRO_GRAMS: 5000 },
   });
 }
@@ -67,7 +67,7 @@ function renderChoice(options: {
     },
     "@/lib/onboarding": { savePendingGoals: (goals: Goals) => calls.pending.push(goals) },
     "@/lib/i18n/serverErrors": { translateServerError: (_locale: unknown, message?: string) => message ?? "somethingWentWrong" },
-    "@/lib/macros": loadMacros(),
+    "@/lib/nutrition/macros": loadMacros(),
     "@/components/ui/button": {
       Button: ({ children, onClick, disabled }: {
         children?: React.ReactNode;

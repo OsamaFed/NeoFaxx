@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { actionFailure, GOAL_VIEW_PATHS, MEAL_VIEW_PATHS, RECIPE_VIEW_PATHS } from "../lib/actionCore.ts";
+import { actionFailure, GOAL_VIEW_PATHS, MEAL_VIEW_PATHS, RECIPE_VIEW_PATHS } from "../lib/server/actionCore.ts";
 
 // These tests import the real helper rather than a mock, so a regression in the
 // path lists or the error mapping fails here directly.

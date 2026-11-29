@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
-import { getSelectedDate, getTodayDateString, readSession } from "@/lib/session";
+import { getSelectedDate, getTodayDateString, readSession } from "@/lib/server/session";
 import { getLocalDateString } from "@/lib/utils";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Tour } from "@/components/tour/Tour";

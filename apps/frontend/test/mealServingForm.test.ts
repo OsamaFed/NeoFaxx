@@ -6,12 +6,12 @@ import { runInNewContext } from "node:vm";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
-import * as serving from "../lib/mealServing.ts";
+import * as serving from "../lib/nutrition/mealServing.ts";
 import * as limits from "../lib/limits.ts";
-import * as micronutrients from "../lib/micronutrients.ts";
-import * as recipes from "../lib/recipes.ts";
-import * as mealConsistency from "../lib/mealConsistency.ts";
-import { actionFailure as realActionFailure, MEAL_VIEW_PATHS as realMealPaths } from "../lib/actionCore.ts";
+import * as micronutrients from "../lib/nutrition/micronutrients.ts";
+import * as recipes from "../lib/nutrition/recipes.ts";
+import * as mealConsistency from "../lib/nutrition/mealConsistency.ts";
+import { actionFailure as realActionFailure, MEAL_VIEW_PATHS as realMealPaths } from "../lib/server/actionCore.ts";
 
 const require = createRequire(import.meta.url);
 
@@ -29,12 +29,12 @@ type MealFormModule = typeof import("../components/meals/MealForm.tsx");
 
 function renderForm(props: Partial<React.ComponentProps<MealFormModule["MealForm"]>> = {}) {
   const { MealForm } = load<MealFormModule>("components/meals/MealForm.tsx", {
-    "@/lib/mealServing": serving,
+    "@/lib/nutrition/mealServing": serving,
     "@/lib/limits": limits,
-    "@/lib/micronutrients": micronutrients,
-    "@/lib/recipes": recipes,
-    "@/lib/mealConsistency": mealConsistency,
-    "@/lib/useMealConsistencyGate": { useMealConsistencyGate: () => ({ pending: null }) },
+    "@/lib/nutrition/micronutrients": micronutrients,
+    "@/lib/nutrition/recipes": recipes,
+    "@/lib/nutrition/mealConsistency": mealConsistency,
+    "@/lib/hooks/useMealConsistencyGate": { useMealConsistencyGate: () => ({ pending: null }) },
     "@/components/meals/MealMismatchDialog": { MealMismatchDialog: () => null },
     "@/components/providers/LocaleProvider": { useLocale: () => ({ t: (key: string) => key }) },
     "@/components/ui/button": { Button: "button" },
@@ -80,12 +80,12 @@ test("server actions send the frontend totals and serving metadata in POST and P
     // Only next/cache is stubbed: it cannot be resolved outside Next. The path
     // constants and error extraction are the REAL implementations from
     // lib/actionCore.ts, so a broken helper fails these tests.
-    "@/lib/actionHelpers": {
+    "@/lib/server/actionHelpers": {
       MEAL_VIEW_PATHS: realMealPaths,
       revalidatePaths: () => {},
       actionFailure: realActionFailure,
     },
-    "@/lib/api": {
+    "@/lib/server/api": {
       fetchApi: async (path: string, options: { method: string; body: string }) => {
         requests.push({ path, method: options.method, body: JSON.parse(options.body) });
         return {};
@@ -93,7 +93,7 @@ test("server actions send the frontend totals and serving metadata in POST and P
       readApiData: async () => ({}),
     },
     "@/lib/utils": {},
-    "@/lib/micronutrients": micronutrients,
+    "@/lib/nutrition/micronutrients": micronutrients,
   });
   const form = new FormData();
   for (const [key, value] of Object.entries({

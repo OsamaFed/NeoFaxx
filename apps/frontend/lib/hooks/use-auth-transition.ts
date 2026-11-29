@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
-import type { ButtonState } from "@/components/motion/button"
+import type { ButtonState } from "@/components/ui/motion/button"
 
 type AuthTransitionOptions = {
   pending: boolean

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { refreshRequestInit } from "@/lib/authRefresh";
-import { runSessionRecovery } from "@/lib/sessionRecovery";
-import { deleteSessionCookie, getRefreshToken, getToken, setSessionCookie } from "@/lib/session";
-import { apiBaseUrl } from "@/lib/sessionConstants";
+import { refreshRequestInit } from "@/lib/server/authRefresh";
+import { runSessionRecovery } from "@/lib/server/sessionRecovery";
+import { deleteSessionCookie, getRefreshToken, getToken, setSessionCookie } from "@/lib/server/session";
+import { apiBaseUrl } from "@/lib/server/sessionConstants";
 
 const API_URL = apiBaseUrl();
 

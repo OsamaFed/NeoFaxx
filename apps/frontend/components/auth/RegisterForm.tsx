@@ -5,7 +5,7 @@ import Link from "next/link"
 import { register } from "@/actions/auth"
 import { AuthLoader } from "@/components/auth/AuthLoader"
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton"
-import { StatefulButton } from "@/components/motion/button"
+import { StatefulButton } from "@/components/ui/motion/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Field,

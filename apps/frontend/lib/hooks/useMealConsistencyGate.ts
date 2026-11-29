@@ -6,7 +6,7 @@ import {
   normalizeMealValues,
   type MealConsistency,
   type MealMacros,
-} from "@/lib/mealConsistency";
+} from "@/lib/nutrition/mealConsistency";
 
 /*
  * Confirmation applies only to the submitted FormData snapshot, never the next meal.

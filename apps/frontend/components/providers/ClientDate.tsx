@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { setClientDateCookie } from "@/lib/clientDate";
+import { setClientDateCookie } from "@/lib/date/clientDate";
 import { useSelectedDate } from "@/components/providers/SelectedDateProvider";
 import { getLocalDateString } from "@/lib/utils";
 

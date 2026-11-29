@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { setSelectedDateCookie } from "@/lib/selectedDate";
+import { setSelectedDateCookie } from "@/lib/date/selectedDate";
 import { isDateString } from "@/lib/utils";
 
 type SelectedDateContextValue = {

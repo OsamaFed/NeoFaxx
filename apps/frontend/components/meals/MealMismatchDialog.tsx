@@ -15,7 +15,7 @@ import { MealConsistencyDetails } from "@/components/meals/MealConsistencyDetail
 import {
   type MealConsistency,
   type MealMacros,
-} from "@/lib/mealConsistency";
+} from "@/lib/nutrition/mealConsistency";
 
 export function MealMismatchDialog({
   consistency,

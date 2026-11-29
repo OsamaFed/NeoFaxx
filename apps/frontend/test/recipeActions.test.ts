@@ -4,8 +4,8 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
 import { getLocalDateString, isDateString, toErrorMessage } from "../lib/utils.ts";
-import { actionFailure as realActionFailure, RECIPE_VIEW_PATHS as realRecipePaths } from "../lib/actionCore.ts";
-import type { RecipeInput } from "../lib/recipes.ts";
+import { actionFailure as realActionFailure, RECIPE_VIEW_PATHS as realRecipePaths } from "../lib/server/actionCore.ts";
+import type { RecipeInput } from "../lib/nutrition/recipes.ts";
 
 type Actions = typeof import("../actions/recipes.ts");
 class ApiError extends Error {
@@ -35,12 +35,12 @@ function harness(options: { response?: unknown; error?: Error; selected?: string
     // Only next/cache is stubbed: it cannot be resolved outside Next. The path
     // constants and error extraction are the REAL implementations from
     // lib/actionCore.ts, so a broken helper fails these tests.
-    "@/lib/actionHelpers": {
+    "@/lib/server/actionHelpers": {
       RECIPE_VIEW_PATHS: realRecipePaths,
       revalidatePaths: (paths: readonly string[]) => { for (const path of paths) revalidated.push(path); },
       actionFailure: realActionFailure,
     },
-    "@/lib/api": {
+    "@/lib/server/api": {
       ApiError,
       fetchApi: async (path: string, init?: { method?: string; body?: string }) => {
         requests.push({ path, method: init?.method ?? "GET", ...(init?.body ? { body: JSON.parse(init.body) } : {}) });
@@ -49,7 +49,7 @@ function harness(options: { response?: unknown; error?: Error; selected?: string
       },
       readApiData: async (response: unknown) => response,
     },
-    "@/lib/session": {
+    "@/lib/server/session": {
       getTodayDateString: async () => options.today ?? "2026-11-12",
       getSelectedDate: async (fallback: string) => { selectedDefaults.push(fallback); return options.selected ?? "2026-11-10"; },
     },

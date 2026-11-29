@@ -6,7 +6,7 @@ import {
   buildCorrectionSuggestions,
   type MealConsistency,
   type MealMacros,
-} from "@/lib/mealConsistency";
+} from "@/lib/nutrition/mealConsistency";
 
 export function MealConsistencyDetails({
   consistency,

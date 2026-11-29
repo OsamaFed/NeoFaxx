@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createServingState, servingReducer, isServingResize, type ServingUnit } from "../lib/mealServing.ts";
+import { createServingState, servingReducer, isServingResize, type ServingUnit } from "../lib/nutrition/mealServing.ts";
 import { isServingResize as backendResizeCheck } from "../../backend/src/utils/mealServing.js";
 
 const macros = { calories: 335, protein: 8, carbs: 54, fat: 9 };

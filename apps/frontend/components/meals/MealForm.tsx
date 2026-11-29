@@ -1,19 +1,19 @@
 "use client";
 
 import { useReducer, useState } from "react";
-import type { MacroValues } from "@/lib/calculations";
-import { createServingState, servingReducer, isServingResize, type ServingUnit } from "@/lib/mealServing";
+import type { MacroValues } from "@/lib/nutrition/calculations";
+import { createServingState, servingReducer, isServingResize, type ServingUnit } from "@/lib/nutrition/mealServing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NumericInput, type NumericValue } from "@/components/ui/NumericInput";
-import { MICRONUTRIENT_FIELDS } from "@/lib/micronutrients";
+import { MICRONUTRIENT_FIELDS } from "@/lib/nutrition/micronutrients";
 import { exceedsMax, MAX_CALORIES, MAX_MACRO_GRAMS } from "@/lib/limits";
 import { MealMismatchDialog } from "@/components/meals/MealMismatchDialog";
-import { useMealConsistencyGate } from "@/lib/useMealConsistencyGate";
+import { useMealConsistencyGate } from "@/lib/hooks/useMealConsistencyGate";
 import { useLocale } from "@/components/providers/LocaleProvider";
-import { recipeServingReducer, scaleRecipeTotals } from "@/lib/recipes";
-import { classifyMealConsistency } from "@/lib/mealConsistency";
+import { recipeServingReducer, scaleRecipeTotals } from "@/lib/nutrition/recipes";
+import { classifyMealConsistency } from "@/lib/nutrition/mealConsistency";
 
 type MealFormProps = {
   mode: "scan" | "manual" | "edit";

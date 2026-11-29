@@ -6,15 +6,15 @@ import { useActionState, useEffect, useTransition } from "react";
 import dynamic from "next/dynamic";
 import { addMeal, type MealActionState } from "@/actions/meals";
 import type { FoodMacros, ScanResult } from "@/actions/food";
-import { ScanResultSheet } from "@/components/meals/ScanResultSheet";
+import { ScanResultSheet } from "@/components/meals/scan/ScanResultSheet";
 import { MealForm } from "@/components/meals/MealForm";
 import { QuickAddForm } from "@/components/meals/QuickAddForm";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useSelectedDate } from "@/components/providers/SelectedDateProvider";
-import { impliedCalories } from "@/lib/macroMatch";
-import { mealNeedsAttention } from "@/lib/mealConsistency";
+import { impliedCalories } from "@/lib/nutrition/macroMatch";
+import { mealNeedsAttention } from "@/lib/nutrition/mealConsistency";
 import { translateServerError } from "@/lib/i18n/serverErrors";
 import { cn } from "@/lib/utils";
 import {
@@ -30,11 +30,11 @@ import {
 
 // Load the heavy scanner/camera chunks only after the user chooses their mode.
 const BarcodeScanner = dynamic(
-  () => import("@/components/meals/BarcodeScanner").then((m) => m.BarcodeScanner),
+  () => import("@/components/meals/scan/BarcodeScanner").then((m) => m.BarcodeScanner),
   { ssr: false }
 );
 const CameraCapture = dynamic(
-  () => import("@/components/meals/CameraCapture").then((m) => m.CameraCapture),
+  () => import("@/components/meals/scan/CameraCapture").then((m) => m.CameraCapture),
   { ssr: false }
 );
 

@@ -14,12 +14,12 @@ import { NumericInput, type NumericValue } from "@/components/ui/NumericInput";
 import { toast } from "@/components/ui/toast";
 import { IngredientEditor } from "@/components/recipes/IngredientEditor";
 import { RecipeNutrition } from "@/components/recipes/RecipeNutrition";
-import { classifyMealConsistency } from "@/lib/mealConsistency";
+import { classifyMealConsistency } from "@/lib/nutrition/mealConsistency";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import {
   macrosWithinBounds, recipeErrorKey, RECIPE_MAX_INGREDIENTS, resizeIngredient,
   scaleRecipeTotals, sumRecipeIngredients, type Recipe, type RecipeIngredient,
-} from "@/lib/recipes";
+} from "@/lib/nutrition/recipes";
 import { isDateString } from "@/lib/utils";
 
 type Row = { id: string; ingredient: RecipeIngredient; quantity: NumericValue };

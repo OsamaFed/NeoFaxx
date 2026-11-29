@@ -6,8 +6,8 @@ import {
   ingredientFromDraft, macrosWithinBounds, recipeErrorKey, resizeIngredient,
   scaleRecipeTotals, sumRecipeIngredients, type RecipeIngredient, type IngredientDraft,
   recipeServingReducer,
-} from "../lib/recipes.ts";
-import { createServingState } from "../lib/mealServing.ts";
+} from "../lib/nutrition/recipes.ts";
+import { createServingState } from "../lib/nutrition/mealServing.ts";
 
 const label: RecipeIngredient = {
   name: "Barcode food", quantity: 100, unit: "g",

@@ -16,7 +16,7 @@ import { MealConsistencyDetails } from "@/components/meals/MealConsistencyDetail
 import {
   classifyMealConsistency,
   normalizeMealValues,
-} from "@/lib/mealConsistency";
+} from "@/lib/nutrition/mealConsistency";
 
 export function MealWarningDialog({
   meal,

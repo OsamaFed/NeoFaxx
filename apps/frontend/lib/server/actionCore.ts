@@ -1,4 +1,4 @@
-import { toErrorMessage } from "./utils.ts";
+import { toErrorMessage } from "../utils.ts";
 
 // Invalidate every affected view after a successful write.
 export const MEAL_VIEW_PATHS = ["/dashboard", "/meals", "/meals/history"] as const;

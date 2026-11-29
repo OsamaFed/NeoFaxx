@@ -33,8 +33,8 @@ for (const outcome of ["saved", "guest", "rejected", "throws"]) {
       "@/actions/goals": { upsertGoals: async () => ({ success: outcome === "saved", message: "failed" }) },
       "@/components/providers/LocaleProvider": { useLocale: () => ({ t: (key: string) => key }) },
       "@/lib/onboarding": { savePendingGoals: () => events.push("stored") },
-      "@/lib/macros": { DEFAULT_MACRO_PERCENTAGES: {}, toNumber: () => 2000, gramsFor: () => ({ protein: 150, carbs: 200, fat: 67 }) },
-      "@/lib/goalsValidation": { goalsOverLimit: () => false, parseGoalFormData: () => ({}), validateGoals: () => null },
+      "@/lib/nutrition/macros": { DEFAULT_MACRO_PERCENTAGES: {}, toNumber: () => 2000, gramsFor: () => ({ protein: 150, carbs: 200, fat: 67 }) },
+      "@/lib/validation/goalsValidation": { goalsOverLimit: () => false, parseGoalFormData: () => ({}), validateGoals: () => null },
       "@/lib/i18n/serverErrors": { translateServerError: () => "failed" },
     };
     const exports = {} as { default: () => React.ReactElement };

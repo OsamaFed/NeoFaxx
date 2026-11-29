@@ -1,13 +1,13 @@
 "use server";
 
-import { ApiError, fetchApi, readApiData } from "@/lib/api";
-import { actionFailure, RECIPE_VIEW_PATHS, revalidatePaths } from "@/lib/actionHelpers";
-import { getSelectedDate, getTodayDateString } from "@/lib/session";
+import { ApiError, fetchApi, readApiData } from "@/lib/server/api";
+import { actionFailure, RECIPE_VIEW_PATHS, revalidatePaths } from "@/lib/server/actionHelpers";
+import { getSelectedDate, getTodayDateString } from "@/lib/server/session";
 import { getLocalDateString, isDateString } from "@/lib/utils";
 import type { Meal } from "@/actions/meals";
-import type { IngredientBasis, Recipe, RecipeIngredient, RecipeInput } from "@/lib/recipes";
+import type { IngredientBasis, Recipe, RecipeIngredient, RecipeInput } from "@/lib/nutrition/recipes";
 
-export type { Recipe, RecipeIngredient, RecipeInput } from "@/lib/recipes";
+export type { Recipe, RecipeIngredient, RecipeInput } from "@/lib/nutrition/recipes";
 type Result<T> = { data?: T; success?: boolean; message?: string; code?: string };
 type RawRecipe = Omit<Recipe, "calories" | "protein" | "carbs" | "fat"> & {
   calories: number | string; protein: number | string; carbs: number | string; fat: number | string;

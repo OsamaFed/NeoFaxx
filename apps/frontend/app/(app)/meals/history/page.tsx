@@ -1,5 +1,5 @@
 import { getMealHistory } from "@/actions/meals";
-import { requireGoals } from "@/lib/requireGoals";
+import { requireGoals } from "@/lib/server/requireGoals";
 import { MealsHistoryContent } from "@/components/meals/MealsHistoryContent";
 
 export default async function MealsHistoryPage() {

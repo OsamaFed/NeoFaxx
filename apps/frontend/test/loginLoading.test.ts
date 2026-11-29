@@ -48,7 +48,7 @@ function renderLogin(state: { success?: boolean; messageKey?: string } | undefin
     "@/lib/onboarding": { clearPendingGoals: () => {}, getPendingGoals: () => null },
     "@/components/auth/GoogleSignInButton": { GoogleSignInButton: () => null },
     "@/components/auth/AuthLoader": loadAuthLoader(),
-    "@/components/motion/button": {
+    "@/components/ui/motion/button": {
       StatefulButton: ({ state, disabled, loadingText, successText, children }: {
         state: string; disabled: boolean; loadingText: string; successText: string; children: React.ReactNode;
       }) => React.createElement("button", { disabled, "data-state": state },
@@ -140,7 +140,7 @@ for (const result of [{ success: true, isNewUser: true }, { success: true, isNew
         assert.deepEqual(changes, [true], "loading starts before awaiting the login response");
         return result;
       } },
-      "@/components/motion/button": { StatefulButton: "button" },
+      "@/components/ui/motion/button": { StatefulButton: "button" },
       "@/components/ui/button": { Button: "button" },
       "@/components/ui/input": { Input: "input" },
       "@/components/ui/label": { Label: "label" },

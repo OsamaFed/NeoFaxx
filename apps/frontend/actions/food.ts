@@ -1,6 +1,6 @@
 "use server";
 
-import { fetchApi, readApiData } from "@/lib/api";
+import { fetchApi, readApiData } from "@/lib/server/api";
 import { toErrorMessage } from "@/lib/utils";
 
 export type FoodMacros = {

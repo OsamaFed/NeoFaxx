@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { classifyRefreshResponse, refreshRequestInit } from "@/lib/authRefresh";
+import { classifyRefreshResponse, refreshRequestInit } from "@/lib/server/authRefresh";
 import {
   ACCESS_TOKEN_COOKIE,
   ACCESS_TOKEN_MAX_AGE,
@@ -9,7 +9,7 @@ import {
   REFRESH_TOKEN_MAX_AGE,
   SESSION_COOKIE_OPTIONS,
   apiBaseUrl,
-} from "@/lib/sessionConstants";
+} from "@/lib/server/sessionConstants";
 
 const API_URL = apiBaseUrl();
 

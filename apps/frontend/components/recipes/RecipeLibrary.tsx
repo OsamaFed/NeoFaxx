@@ -9,7 +9,7 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { localizeDigits } from "@/lib/i18n/dictionary";
-import { recipeErrorKey, scaleRecipeTotals } from "@/lib/recipes";
+import { recipeErrorKey, scaleRecipeTotals } from "@/lib/nutrition/recipes";
 
 export function RecipeLoadError() {
   const { t } = useLocale();

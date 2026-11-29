@@ -1,7 +1,7 @@
 import { AddMealSheet } from "@/components/meals/AddMealSheet";
-import { requireGoals } from "@/lib/requireGoals";
+import { requireGoals } from "@/lib/server/requireGoals";
 import { getLocalDateString, isDateString } from "@/lib/utils";
-import { getSelectedDate, getTodayDateString } from "@/lib/session";
+import { getSelectedDate, getTodayDateString } from "@/lib/server/session";
 import { getLocale } from "@/lib/i18n/locale";
 import { t } from "@/lib/i18n/dictionary";
 

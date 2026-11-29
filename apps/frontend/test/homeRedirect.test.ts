@@ -5,7 +5,7 @@ import { runInNewContext } from "node:vm";
 import test from "node:test";
 import ts from "typescript";
 import { NextRequest, NextResponse } from "next/server.js";
-import * as constants from "../lib/sessionConstants.ts";
+import * as constants from "../lib/server/sessionConstants.ts";
 
 const require = createRequire(import.meta.url);
 const source = readFileSync(new URL("../proxy.ts", import.meta.url), "utf8");
@@ -14,8 +14,8 @@ const exports = {} as typeof import("../proxy.ts");
 runInNewContext(outputText, {
   exports, URL, Headers,
   require: (id: string) => id === "next/server" ? { NextResponse }
-    : id === "@/lib/sessionConstants" ? { ...constants, apiBaseUrl: () => "https://api.test/api" }
-    : id === "@/lib/authRefresh" ? {} : require(id),
+    : id === "@/lib/server/sessionConstants" ? { ...constants, apiBaseUrl: () => "https://api.test/api" }
+    : id === "@/lib/server/authRefresh" ? {} : require(id),
 });
 
 test("the homepage is included in session routing", () => {

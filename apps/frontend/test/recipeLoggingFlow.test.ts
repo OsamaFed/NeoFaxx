@@ -5,11 +5,11 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import * as React from "react";
 import ts from "typescript";
-import * as recipes from "../lib/recipes.ts";
-import * as consistency from "../lib/mealConsistency.ts";
+import * as recipes from "../lib/nutrition/recipes.ts";
+import * as consistency from "../lib/nutrition/mealConsistency.ts";
 import * as utils from "../lib/utils.ts";
 import * as dictionary from "../lib/i18n/dictionary.ts";
-import * as refresh from "../lib/authRefresh.ts";
+import * as refresh from "../lib/server/authRefresh.ts";
 
 // The proxy reads its cookie names and API base from lib/sessionConstants. The
 // real module resolves process.env.API_URL in this outer context, where the
@@ -42,7 +42,7 @@ test("recipe library, new and edit pages refresh expired tokens before rendering
   const { NextRequest } = require("next/server") as typeof import("next/server");
   for (const pathname of ["/recipes", "/recipes/new", "/recipes/7/edit"]) {
     const calls: string[] = [];
-    const proxy = load<typeof import("../proxy.ts")>("proxy.ts", { "@/lib/authRefresh": refresh, "@/lib/sessionConstants": sessionConstants }, {
+    const proxy = load<typeof import("../proxy.ts")>("proxy.ts", { "@/lib/server/authRefresh": refresh, "@/lib/server/sessionConstants": sessionConstants }, {
       fetch: async (url: string) => {
         calls.push(url);
         return Response.json({ data: { token: "new-access", refreshToken: "new-refresh" } });
@@ -64,7 +64,7 @@ test("recipe library, new and edit pages refresh expired tokens before rendering
 test("proxy refreshes a token that is valid but within the refresh-ahead window", async () => {
   const { NextRequest } = require("next/server") as typeof import("next/server");
   const calls: string[] = [];
-  const proxy = load<typeof import("../proxy.ts")>("proxy.ts", { "@/lib/authRefresh": refresh, "@/lib/sessionConstants": sessionConstants }, {
+  const proxy = load<typeof import("../proxy.ts")>("proxy.ts", { "@/lib/server/authRefresh": refresh, "@/lib/server/sessionConstants": sessionConstants }, {
     fetch: async (url: string) => {
       calls.push(url);
       return Response.json({ data: { token: "proactive-access", refreshToken: "proactive-refresh" } });
@@ -83,7 +83,7 @@ test("proxy refreshes a token that is valid but within the refresh-ahead window"
 test("proxy does not refresh a token well before expiry", async () => {
   const { NextRequest } = require("next/server") as typeof import("next/server");
   const calls: string[] = [];
-  const proxy = load<typeof import("../proxy.ts")>("proxy.ts", { "@/lib/authRefresh": refresh, "@/lib/sessionConstants": sessionConstants }, {
+  const proxy = load<typeof import("../proxy.ts")>("proxy.ts", { "@/lib/server/authRefresh": refresh, "@/lib/server/sessionConstants": sessionConstants }, {
     fetch: async (url: string) => { calls.push(url); return Response.json({}); },
   });
   const exp = Math.floor(Date.now() / 1000) + 3600;
@@ -97,7 +97,7 @@ test("proxy does not refresh a token well before expiry", async () => {
 
 test("a recipe refresh rejection preserves its exact destination and query in recovery", async () => {
   const { NextRequest } = require("next/server") as typeof import("next/server");
-  const proxy = load<typeof import("../proxy.ts")>("proxy.ts", { "@/lib/authRefresh": refresh, "@/lib/sessionConstants": sessionConstants }, {
+  const proxy = load<typeof import("../proxy.ts")>("proxy.ts", { "@/lib/server/authRefresh": refresh, "@/lib/server/sessionConstants": sessionConstants }, {
     fetch: async () => Response.json({ message: "Expired" }, { status: 401 }),
   });
   const response = await proxy.proxy(new NextRequest("https://example.test/recipes/7/edit?date=2026-11-10", {
@@ -142,7 +142,7 @@ function drawer(result: Record<string, unknown>, ingredientCount = 1) {
     "@/components/meals/MealMismatchDialog": { MealMismatchDialog: "mismatch" },
     "@/components/providers/LocaleProvider": { useLocale: () => ({ t: (key: string) => key, locale: "ar" }) },
     "@/lib/i18n/serverErrors": { translateServerError: (_locale: unknown, message?: string) => message },
-    "@/lib/i18n/dictionary": dictionary, "@/lib/utils": utils, "@/lib/mealConsistency": consistency, "@/lib/recipes": recipes,
+    "@/lib/i18n/dictionary": dictionary, "@/lib/utils": utils, "@/lib/nutrition/mealConsistency": consistency, "@/lib/nutrition/recipes": recipes,
   });
   let tree: Node;
   function render() { cursor = 0; tree = MealDetailDrawer({ meal, open: true, onOpenChange: () => {} }); }

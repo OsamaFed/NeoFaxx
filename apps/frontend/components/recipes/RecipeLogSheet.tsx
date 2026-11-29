@@ -10,9 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { toast } from "@/components/ui/toast";
 import { localizeDigits } from "@/lib/i18n/dictionary";
-import { macrosWithinBounds, recipeErrorKey, scaleRecipeTotals } from "@/lib/recipes";
+import { macrosWithinBounds, recipeErrorKey, scaleRecipeTotals } from "@/lib/nutrition/recipes";
 import { isDateString } from "@/lib/utils";
-import { classifyMealConsistency } from "@/lib/mealConsistency";
+import { classifyMealConsistency } from "@/lib/nutrition/mealConsistency";
 
 export function RecipeLogSheet({ recipe, targetDate, today, open, onOpenChange }: {
   recipe: Recipe;

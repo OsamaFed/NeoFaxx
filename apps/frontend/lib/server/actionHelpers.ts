@@ -5,7 +5,7 @@ export {
   GOAL_VIEW_PATHS,
   RECIPE_VIEW_PATHS,
   actionFailure,
-} from "@/lib/actionCore";
+} from "@/lib/server/actionCore";
 
 export function revalidatePaths(paths: readonly string[]) {
   for (const path of paths) revalidatePath(path);

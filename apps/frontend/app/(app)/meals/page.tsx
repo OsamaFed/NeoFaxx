@@ -1,7 +1,7 @@
 import { getDayData, getMealsRange } from "@/actions/meals";
-import { getSelectedDate, getTodayDateString } from "@/lib/session";
+import { getSelectedDate, getTodayDateString } from "@/lib/server/session";
 import { getLocalDateString, isDateString } from "@/lib/utils";
-import { requireGoals } from "@/lib/requireGoals";
+import { requireGoals } from "@/lib/server/requireGoals";
 import { MealsContent } from "@/components/meals/MealsContent";
 import { MealsRangeContent } from "@/components/meals/MealsRangeContent";
 

@@ -12,7 +12,7 @@ import {
   renderCaptcha,
   type CaptchaApi,
 } from "@/lib/captcha";
-import { isValidContactInput } from "@/lib/contactValidation";
+import { isValidContactInput } from "@/lib/validation/contactValidation";
 
 type ContactState = {
   status: "idle" | "success" | "error";

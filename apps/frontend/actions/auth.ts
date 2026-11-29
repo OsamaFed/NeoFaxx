@@ -1,11 +1,11 @@
 "use server";
 
-import { readSession, verifySession } from "@/lib/session";
-import { setSessionCookie, deleteSessionCookie, getRefreshToken } from "@/lib/session";
-import { ApiError, fetchApi, readApiData } from "@/lib/api";
+import { readSession, verifySession } from "@/lib/server/session";
+import { setSessionCookie, deleteSessionCookie, getRefreshToken } from "@/lib/server/session";
+import { ApiError, fetchApi, readApiData } from "@/lib/server/api";
 import { toErrorMessage } from "@/lib/utils";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
-import { revalidatePaths } from "@/lib/actionHelpers";
+import { revalidatePaths } from "@/lib/server/actionHelpers";
 
 type AuthState =
   | { success?: boolean; message?: string; messageKey?: TranslationKey }

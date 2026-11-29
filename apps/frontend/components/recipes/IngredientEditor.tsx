@@ -13,12 +13,12 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import {
   changeIngredientMacro, changeIngredientQuantity, createIngredientDraft,
   ingredientFromDraft, macrosWithinBounds, type IngredientDraft, type RecipeIngredient, type RecipeUnit,
-} from "@/lib/recipes";
+} from "@/lib/nutrition/recipes";
 import { MAX_CALORIES, MAX_MACRO_GRAMS } from "@/lib/limits";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
-const BarcodeScanner = dynamic(() => import("@/components/meals/BarcodeScanner").then((module) => module.BarcodeScanner), { ssr: false });
-const CameraCapture = dynamic(() => import("@/components/meals/CameraCapture").then((module) => module.CameraCapture), { ssr: false });
+const BarcodeScanner = dynamic(() => import("@/components/meals/scan/BarcodeScanner").then((module) => module.BarcodeScanner), { ssr: false });
+const CameraCapture = dynamic(() => import("@/components/meals/scan/CameraCapture").then((module) => module.CameraCapture), { ssr: false });
 type Source = "quick" | "manual" | "barcode" | "photo";
 type FormState = { ingredient?: RecipeIngredient; draft?: IngredientDraft; hint: TranslationKey; rescale: boolean; missing?: boolean; requiresLabelWeight?: boolean };
 

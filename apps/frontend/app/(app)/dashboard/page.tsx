@@ -1,7 +1,7 @@
 import { getOverviewData } from "@/actions/meals";
-import { getSelectedDate, getTodayDateString } from "@/lib/session";
+import { getSelectedDate, getTodayDateString } from "@/lib/server/session";
 import { getLocalDateString } from "@/lib/utils";
-import { requireGoals } from "@/lib/requireGoals";
+import { requireGoals } from "@/lib/server/requireGoals";
 import { DashboardContent } from "@/components/dashboard/DashboardContent";
 
 export default async function DashboardPage() {

@@ -25,10 +25,10 @@ function loadModule<T>(file: string, mocks: Record<string, unknown>, jsx = false
   return exports as T;
 }
 
-type Splits = typeof import("../lib/macroSplits.ts");
+type Splits = typeof import("../lib/nutrition/macroSplits.ts");
 
 function loadSplits(): Splits {
-  return loadModule<Splits>("../lib/macroSplits.ts", {});
+  return loadModule<Splits>("../lib/nutrition/macroSplits.ts", {});
 }
 
 function plain<T>(value: T): T {
@@ -75,12 +75,12 @@ test("the goals-page calculator applies the calculated calories and selected spl
     "@/components/ui/label": { Label: "label" },
     "@/components/ui/NumericInput": { NumericInput: "input" },
     "@/components/providers/LocaleProvider": { useLocale: () => ({ t: (key: string) => key, locale: "en" }) },
-    "@/lib/goalsValidation": { goalsOverLimit: () => false },
+    "@/lib/validation/goalsValidation": { goalsOverLimit: () => false },
     "@/lib/i18n/dictionary": { localizeDigits: (value: number) => String(value) },
     "@/lib/i18n/serverErrors": { translateServerError: (_locale: unknown, message?: string) => message ?? "somethingWentWrong" },
     "@/lib/limits": { MAX_CALORIES: 20000 },
-    "@/lib/macros": { gramsFor: () => ({ protein: 0, carbs: 0, fat: 0 }) },
-    "@/lib/macroSplits": loadSplits(),
+    "@/lib/nutrition/macros": { gramsFor: () => ({ protein: 0, carbs: 0, fat: 0 }) },
+    "@/lib/nutrition/macroSplits": loadSplits(),
   };
 
   const { GoalsCalculator } = loadModule<{
@@ -165,9 +165,9 @@ test("applying calculator goals fills the save form that stays outside the calcu
       MacroEditor: () => React.createElement("div", null, "editor"),
     },
     "@/lib/limits": { MAX_CALORIES: 20000 },
-    "@/lib/goalsValidation": { goalsOverLimit: () => false, validateGoals: () => null },
+    "@/lib/validation/goalsValidation": { goalsOverLimit: () => false, validateGoals: () => null },
     "@/lib/i18n/serverErrors": { translateServerError: (_locale: unknown, message?: string) => message ?? "somethingWentWrong" },
-    "@/lib/macros": loadModule<typeof import("../lib/macros.ts")>("../lib/macros.ts", {
+    "@/lib/nutrition/macros": loadModule<typeof import("../lib/nutrition/macros.ts")>("../lib/nutrition/macros.ts", {
       "@/lib/limits": { MAX_MACRO_GRAMS: 5000 },
     }),
   };
@@ -204,7 +204,7 @@ test("macro split percentages use Arabic digits in the Arabic UI", () => {
       useLocale: () => ({ t: (key: string) => key, locale: "ar" }),
     },
     "@/lib/i18n/dictionary": { localizeDigits: dictionary.localizeDigits },
-    "@/lib/macroSplits": loadSplits(),
+    "@/lib/nutrition/macroSplits": loadSplits(),
     "@/lib/utils": { cn: (...values: unknown[]) => values.filter(Boolean).join(" ") },
   };
 

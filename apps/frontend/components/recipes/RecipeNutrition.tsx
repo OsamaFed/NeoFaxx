@@ -2,7 +2,7 @@
 
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { localizeDigits } from "@/lib/i18n/dictionary";
-import type { MealMacros } from "@/lib/mealConsistency";
+import type { MealMacros } from "@/lib/nutrition/mealConsistency";
 
 export function RecipeNutrition({ values, compact = false }: { values: MealMacros; compact?: boolean }) {
   const { t, locale } = useLocale();

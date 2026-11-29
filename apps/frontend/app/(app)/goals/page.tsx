@@ -1,4 +1,4 @@
-import { requireGoals } from "@/lib/requireGoals";
+import { requireGoals } from "@/lib/server/requireGoals";
 import { GoalsPageContent } from "@/components/goals/GoalsPageContent";
 
 export default async function GoalsPage() {

@@ -8,12 +8,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NumericInput, type NumericValue } from "@/components/ui/NumericInput";
 import { useLocale } from "@/components/providers/LocaleProvider";
-import { goalsOverLimit } from "@/lib/goalsValidation";
+import { goalsOverLimit } from "@/lib/validation/goalsValidation";
 import { localizeDigits, type TranslationKey } from "@/lib/i18n/dictionary";
 import { translateServerError } from "@/lib/i18n/serverErrors";
 import { MAX_CALORIES } from "@/lib/limits";
-import { gramsFor, type MacroPercentages } from "@/lib/macros";
-import { MACRO_SPLITS, splitToPercentages, type MacroSplitId } from "@/lib/macroSplits";
+import { gramsFor, type MacroPercentages } from "@/lib/nutrition/macros";
+import { MACRO_SPLITS, splitToPercentages, type MacroSplitId } from "@/lib/nutrition/macroSplits";
 
 type State = {
   result?: { bmr: number; tdee: number };

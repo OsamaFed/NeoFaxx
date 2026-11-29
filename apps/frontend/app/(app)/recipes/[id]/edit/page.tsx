@@ -5,8 +5,8 @@ import { RecipeBuilder } from "@/components/recipes/RecipeBuilder";
 import { RecipeLoadError } from "@/components/recipes/RecipeLibrary";
 import { getLocale } from "@/lib/i18n/locale";
 import { t } from "@/lib/i18n/dictionary";
-import { requireGoals } from "@/lib/requireGoals";
-import { getSelectedDate, getTodayDateString } from "@/lib/session";
+import { requireGoals } from "@/lib/server/requireGoals";
+import { getSelectedDate, getTodayDateString } from "@/lib/server/session";
 import { getLocalDateString, isDateString } from "@/lib/utils";
 
 export default async function EditRecipePage({ params, searchParams }: {

@@ -1,7 +1,7 @@
 import { getRecipes } from "@/actions/recipes";
 import { RecipeLibrary } from "@/components/recipes/RecipeLibrary";
-import { requireGoals } from "@/lib/requireGoals";
-import { getSelectedDate, getTodayDateString } from "@/lib/session";
+import { requireGoals } from "@/lib/server/requireGoals";
+import { getSelectedDate, getTodayDateString } from "@/lib/server/session";
 import { getLocalDateString, isDateString } from "@/lib/utils";
 
 export default async function RecipesPage({ searchParams }: {

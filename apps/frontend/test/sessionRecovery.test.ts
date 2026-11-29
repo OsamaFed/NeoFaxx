@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { runSessionRecovery, type ProbeResponse } from "../lib/sessionRecovery.ts";
+import { runSessionRecovery, type ProbeResponse } from "../lib/server/sessionRecovery.ts";
 
 function probe(status: number, body?: unknown): ProbeResponse {
   return { status, json: async () => body };

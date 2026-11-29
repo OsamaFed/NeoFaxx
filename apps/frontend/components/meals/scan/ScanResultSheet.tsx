@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useTransition } from "react";
 import { addMeal, type MealActionState } from "@/actions/meals";
-import type { MacroValues } from "@/lib/calculations";
+import type { MacroValues } from "@/lib/nutrition/calculations";
 import { MealForm } from "@/components/meals/MealForm";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { toast } from "@/components/ui/toast";

@@ -1,6 +1,6 @@
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { exceedsMax, MAX_CALORIES, MAX_MACRO_GRAMS } from "@/lib/limits";
-import { macroFixMessage } from "@/lib/macroMatch";
+import { macroFixMessage } from "@/lib/nutrition/macroMatch";
 
 type Translate = (key: TranslationKey, vars?: Record<string, string | number>) => string;
 

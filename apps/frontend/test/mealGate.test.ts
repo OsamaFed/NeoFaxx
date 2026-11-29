@@ -5,7 +5,7 @@ import {
   buildCorrectionSuggestions,
   classifyMealConsistency,
   normalizeMealValues,
-} from "../lib/mealConsistency.ts";
+} from "../lib/nutrition/mealConsistency.ts";
 
 // The submit gate's decision rule, exercised without React: given the values a
 // form would submit, does it go straight through or open a dialog?

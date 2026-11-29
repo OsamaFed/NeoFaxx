@@ -30,7 +30,7 @@ function dateProvider(initialDate = "2026-11-26") {
     },
     "next/navigation": { useRouter: () => ({ refresh: () => events.push("refresh") }) },
     "@/lib/utils": { isDateString },
-    "@/lib/selectedDate": { setSelectedDateCookie: (date: string, today: string) => events.push(`${date}|${today}`) },
+    "@/lib/date/selectedDate": { setSelectedDateCookie: (date: string, today: string) => events.push(`${date}|${today}`) },
   });
   const result = SelectedDateProvider({ initialDate, initialToday: "2026-11-26", children: null });
   const { value } = result.props as { value: { setSelectedDate: (date: string) => void; syncToday: (date: string) => void } };
@@ -80,7 +80,7 @@ test("ClientDate refreshes once at midnight without a focus event, then coalesce
       useEffect: (effect: () => (() => void) | undefined) => { const cleanup = effect(); if (cleanup) cleanups.push(cleanup); },
     },
     "next/navigation": { useRouter: () => ({ refresh: () => events.push("refresh") }) },
-    "@/lib/clientDate": { setClientDateCookie: (date: string) => events.push(`cookie:${date}`) },
+    "@/lib/date/clientDate": { setClientDateCookie: (date: string) => events.push(`cookie:${date}`) },
     "@/components/providers/SelectedDateProvider": { useSelectedDate: () => ({ syncToday: (date: string) => events.push(`sync:${date}`) }) },
     "@/lib/utils": { getLocalDateString: () => today },
   }, {
