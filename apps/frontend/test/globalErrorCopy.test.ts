@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { t } from "../lib/i18n/dictionary.ts";
+import { t } from "../lib/i18n/dictionary/index.ts";
 
 test("the global-error fallback keeps its copy in sync with the dictionary", () => {
   const source = readFileSync(new URL("../app/global-error.tsx", import.meta.url), "utf8");

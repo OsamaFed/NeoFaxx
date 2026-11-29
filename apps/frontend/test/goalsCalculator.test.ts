@@ -7,6 +7,8 @@ import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 
+import { localizeDigits } from "../lib/i18n/dictionary/index.ts";
+
 const require = createRequire(import.meta.url);
 
 function loadModule<T>(file: string, mocks: Record<string, unknown>, jsx = false): T {
@@ -193,17 +195,13 @@ test("applying calculator goals fills the save form that stays outside the calcu
 });
 
 test("macro split percentages use Arabic digits in the Arabic UI", () => {
-  const dictionary = loadModule<typeof import("../lib/i18n/dictionary.ts")>(
-    "../lib/i18n/dictionary.ts",
-    {},
-  );
   const mocks: Record<string, unknown> = {
     "motion/react": { motion: { button: "button", p: "p" } },
     "@/components/ui/label": { Label: "label" },
     "@/components/providers/LocaleProvider": {
       useLocale: () => ({ t: (key: string) => key, locale: "ar" }),
     },
-    "@/lib/i18n/dictionary": { localizeDigits: dictionary.localizeDigits },
+    "@/lib/i18n/dictionary": { localizeDigits },
     "@/lib/nutrition/macroSplits": loadSplits(),
     "@/lib/utils": { cn: (...values: unknown[]) => values.filter(Boolean).join(" ") },
   };

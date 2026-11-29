@@ -1,4 +1,4 @@
-import type { TranslationKey } from "./i18n/dictionary.ts";
+import type { TranslationKey } from "./i18n/dictionary/index.ts";
 
 // Shared by the rendered page and its FAQPage structured data so both always say the same thing.
 export const faqEntries: { question: TranslationKey; answer: TranslationKey }[] = [

@@ -8,7 +8,7 @@ import ts from "typescript";
 import * as recipes from "../lib/nutrition/recipes.ts";
 import * as consistency from "../lib/nutrition/mealConsistency.ts";
 import { isDateString } from "../lib/utils.ts";
-import { localizeDigits } from "../lib/i18n/dictionary.ts";
+import { localizeDigits } from "../lib/i18n/dictionary/index.ts";
 
 const require = createRequire(import.meta.url);
 type Node = { type: unknown; props: Record<string, unknown> };

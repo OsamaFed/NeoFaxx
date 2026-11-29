@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { dictionary } from "../lib/i18n/dictionary.ts";
+import { dictionary } from "../lib/i18n/dictionary/index.ts";
 import { TOUR_STEPS, isTourPath, tourStepForPath } from "../lib/tour/steps.ts";
 import {
   clearTour,

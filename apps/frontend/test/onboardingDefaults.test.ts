@@ -7,6 +7,8 @@ import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 
+import { dictionary, t } from "../lib/i18n/dictionary/index.ts";
+
 const require = createRequire(import.meta.url);
 
 function loadModule<T>(file: string, mocks: Record<string, unknown>, jsx = false): T {
@@ -102,9 +104,6 @@ test("default goals are 2000 kcal split 40% carbs / 30% protein / 30% fat", () =
 });
 
 test("the default-goals copy exists in both locales with its numeric placeholders", () => {
-  type DictionaryModule = typeof import("../lib/i18n/dictionary.ts");
-  const { dictionary, t } = loadModule<DictionaryModule>("../lib/i18n/dictionary.ts", {});
-
   for (const locale of ["en", "ar"] as const) {
     const copy = dictionary[locale];
     assert.match(copy.useDefaultGoals, /\S/);

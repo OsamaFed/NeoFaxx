@@ -1,4 +1,4 @@
-import { t, type Locale, type TranslationKey } from "./dictionary.ts";
+import { t, type Locale, type TranslationKey } from "./dictionary/index.ts";
 
 // Preserve English server text; unknown Arabic messages use a translated fallback.
 const ERROR_KEYS: Record<string, TranslationKey> = {

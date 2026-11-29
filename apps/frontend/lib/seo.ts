@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { t } from "./i18n/dictionary.ts";
+import { t } from "./i18n/dictionary/index.ts";
 
 // Prefer the custom domain; Vercel's production domain is stable across previews.
 export const siteUrl = new URL(

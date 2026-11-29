@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { translateServerError } from "../lib/i18n/serverErrors.ts";
-import { dictionary } from "../lib/i18n/dictionary.ts";
+import { dictionary } from "../lib/i18n/dictionary/index.ts";
 
 // Server actions answer in English; the Arabic UI must never print that raw
 // text. English stays byte-for-byte identical so existing screens don't change.

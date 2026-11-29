@@ -8,7 +8,7 @@ import ts from "typescript";
 import * as recipes from "../lib/nutrition/recipes.ts";
 import * as consistency from "../lib/nutrition/mealConsistency.ts";
 import * as utils from "../lib/utils.ts";
-import * as dictionary from "../lib/i18n/dictionary.ts";
+import * as dictionary from "../lib/i18n/dictionary/index.ts";
 import * as refresh from "../lib/server/authRefresh.ts";
 
 // The proxy reads its cookie names and API base from lib/sessionConstants. The

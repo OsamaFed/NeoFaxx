@@ -1,5 +1,5 @@
 import { quantizeMacros, type MealMacros } from "./mealConsistency.ts";
-import type { TranslationKey } from "../i18n/dictionary.ts";
+import type { TranslationKey } from "../i18n/dictionary/index.ts";
 import { servingReducer, type ServingState } from "./mealServing.ts";
 
 export type RecipeUnit = "g" | "ml" | "serving";
