@@ -1,5 +1,8 @@
 "use client";
 
+// Shell for app routes: mounts the full locale provider, app top bar, toaster
+// and analytics around the page. Used by AppShell outside the landing page.
+
 import { AppTopBar } from "@/components/layout/AppTopBar";
 import { FullLocaleProvider } from "@/components/providers/FullLocaleProvider";
 import { RouteToaster } from "@/components/providers/RouteToaster";

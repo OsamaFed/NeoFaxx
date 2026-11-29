@@ -1,5 +1,8 @@
 "use client";
 
+// Shared locale context and useLocale hook. Both locale providers supply it,
+// and client components read it through the stable LocaleProvider facade.
+
 import { createContext, useContext } from "react";
 import type { Locale, TranslationKey } from "@/lib/i18n/dictionary";
 

@@ -1,5 +1,8 @@
 "use client";
 
+// Route-aware shell: the landing page keeps the light static locale provider and
+// public top bar; every other route lazy-loads the full app shell.
+
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { PublicTopBar } from "@/components/layout/PublicTopBar";

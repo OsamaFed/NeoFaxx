@@ -1,5 +1,8 @@
 "use client";
 
+// Lightweight locale provider for the landing page only: a small built-in copy
+// set keeps the full translation dictionary out of the first-paint bundle.
+
 import { useEffect, useState, useTransition } from "react";
 import { setLocale } from "@/actions/locale";
 import { LocaleContext, type LocaleContextValue } from "@/components/providers/LocaleContext";
