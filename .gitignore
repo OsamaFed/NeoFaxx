@@ -53,6 +53,8 @@ env.md
 HarborApi.txt
 
 # local agent skills and editor tooling
+/.github/
+/.opencode/
 .autohand/
 /.agents/
 /.claude/
