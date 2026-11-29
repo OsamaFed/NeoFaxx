@@ -32,7 +32,7 @@ export const macroGrams = (label) =>
     .nonnegative(`${label} must be zero or positive`)
     .max(MAX_MACRO_GRAMS, `${label} cannot exceed ${MAX_MACRO_GRAMS}`)
 
-// Keep keys in sync with apps/frontend/lib/micronutrients.ts; reject arbitrary JSON keys and magnitudes.
+// Keep keys in sync with apps/frontend/lib/nutrition/micronutrients.ts; reject arbitrary JSON keys and magnitudes.
 // The loose cap permits supplement-scale doses while bounding direct-API input.
 const KNOWN_MICRONUTRIENTS = [
   "saturatedFat",

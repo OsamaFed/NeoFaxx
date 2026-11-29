@@ -34,7 +34,7 @@ function harness(options: { response?: unknown; error?: Error; selected?: string
     "next/cache": { revalidatePath: (path: string) => revalidated.push(path) },
     // Only next/cache is stubbed: it cannot be resolved outside Next. The path
     // constants and error extraction are the REAL implementations from
-    // lib/actionCore.ts, so a broken helper fails these tests.
+    // lib/server/actionCore.ts, so a broken helper fails these tests.
     "@/lib/server/actionHelpers": {
       RECIPE_VIEW_PATHS: realRecipePaths,
       revalidatePaths: (paths: readonly string[]) => { for (const path of paths) revalidated.push(path); },

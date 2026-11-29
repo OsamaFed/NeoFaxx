@@ -1,7 +1,7 @@
 import { isDateString } from "@/lib/utils";
 
 // Non-sensitive, client-writable day preference shared by Meals and Dashboard.
-// Server Components validate it through getSelectedDate(today) in lib/session.ts.
+// Server Components validate it through getSelectedDate(today) in lib/server/session.ts.
 export const SELECTED_DATE_COOKIE = "selectedDate";
 
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;

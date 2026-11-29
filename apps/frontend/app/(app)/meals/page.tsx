@@ -21,7 +21,7 @@ export default async function MealsPage({
   }
 
   const selectedDate = await getSelectedDate(today);
-  // URL overrides the shared day, which expires at midnight (lib/selectedDate.ts).
+  // URL overrides the shared day, which expires at midnight (lib/date/selectedDate.ts).
   // Clamp future dates: they have no meals and would allow endless forward navigation.
   const requestedDate = isDateString(date) ? date : selectedDate;
   const targetDate = isDateString(requestedDate) && requestedDate <= today ? requestedDate : today;

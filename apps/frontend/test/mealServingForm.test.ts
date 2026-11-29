@@ -79,7 +79,7 @@ test("server actions send the frontend totals and serving metadata in POST and P
     "next/cache": { revalidatePath: () => {} },
     // Only next/cache is stubbed: it cannot be resolved outside Next. The path
     // constants and error extraction are the REAL implementations from
-    // lib/actionCore.ts, so a broken helper fails these tests.
+    // lib/server/actionCore.ts, so a broken helper fails these tests.
     "@/lib/server/actionHelpers": {
       MEAL_VIEW_PATHS: realMealPaths,
       revalidatePaths: () => {},

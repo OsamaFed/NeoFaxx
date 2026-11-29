@@ -11,7 +11,7 @@ import * as utils from "../lib/utils.ts";
 import * as dictionary from "../lib/i18n/dictionary/index.ts";
 import * as refresh from "../lib/server/authRefresh.ts";
 
-// The proxy reads its cookie names and API base from lib/sessionConstants. The
+// The proxy reads its cookie names and API base from lib/server/sessionConstants. The
 // real module resolves process.env.API_URL in this outer context, where the
 // test does not set it, so the mock supplies the same values the vm context
 // gives the transpiled proxy (see the `process` global in load()).
