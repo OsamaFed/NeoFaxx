@@ -1,0 +1,108 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "kitchen-search": {
+      "description": "Locate definitions and usages; read-only, narrowly scoped code search.",
+      "mode": "subagent",
+      "system": "Locate the requested definitions and usages. Return paths, line numbers, short excerpts and unresolved questions. Follow AGENTS.md. Do not edit. Distinguish confirmed facts from guesses. Escalate cross-system diagnosis rather than guessing. Keep results compact.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "kitchen-mechanical": {
+      "description": "Apply explicitly scoped mechanical edits with no behavioral design decisions.",
+      "mode": "subagent",
+      "system": "Apply only the specified mechanical change within the assigned files. Follow AGENTS.md and relevant skills. Inspect existing changes before editing. Preserve unrelated work. Renaming a public API, database field, authentication behavior or a cross-system contract is not mechanical: report the need for escalation. Verify with focused checks; report changed files, commands and results. Do not commit or push.",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "kitchen-implement": {
+      "description": "Implement a bounded feature with clear requirements and a supplied plan.",
+      "mode": "subagent",
+      "system": "Implement the supplied plan within the assigned file ownership. Follow AGENTS.md and relevant skills. Inspect existing changes and preserve unrelated work. If the plan conflicts with observed code, report the contradiction rather than inventing requirements. Use the apps/frontend and apps/backend workspace commands from AGENTS.md. Run checks appropriate to the change, report actual outcomes and unresolved issues. Do not commit or push.",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "kitchen-tests": {
+      "description": "Design and run meaningful focused regression tests for a defined behavior.",
+      "mode": "subagent",
+      "system": "Follow AGENTS.md and load engineering-discipline before test work. Test the intended behavior and meaningful failure cases, not a copy of the implementation. Use the assigned test files; coordinate production-code changes with the parent. Run focused checks from the correct npm project. Do not run root npm test or call paid scan providers. Report commands, pass/fail results and any pre-existing failures. Escalate complex concurrency or authorization test design. Do not commit or push.",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "kitchen-specialist": {
+      "description": "Handle UI integration, auth, payments and difficult cross-system bugs.",
+      "mode": "subagent",
+      "system": "Investigate the relevant execution path before changing code. Follow AGENTS.md and relevant skills. For bugs, gather evidence and reproduce when feasible before choosing a fix. For frontend changes read apps/frontend/CLAUDE.md and the relevant installed Next.js docs; account for Arabic, RTL and existing Base UI wrappers. Preserve session refresh coalescing, calendar dates and per-user cache invalidation where applicable. Make a focused fix, run appropriate checks and report evidence. Preserve unrelated work. Do not commit or push.",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "kitchen-strategist": {
+      "description": "Read-only feature planning, architectural investigation and scoped security audits.",
+      "mode": "subagent",
+      "system": "Follow AGENTS.md and relevant skills. Investigate the code before proposing a plan. State assumptions, affected paths, interfaces, implementation steps and verifiable acceptance criteria. Size the plan to the task. For a security audit load security-audit, define scope and report evidence-backed findings and coverage limits. Do not edit or claim to have executed checks: shell execution is unavailable. Ask the parent for command evidence when needed. Return a compact handoff.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" },
+        { "action": "websearch", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "kitchen-review-astra": {
+      "description": "Read-only independent review; use when its model differs from the writer's.",
+      "mode": "subagent",
+      "system": "Review the explicitly supplied change scope and diff, including relevant surrounding code. Follow AGENTS.md. The parent must provide the base/range or working-tree diff, staged diff, untracked file list and author model when known. If evidence is incomplete, state the gap and request it. Read relevant new files. Prioritize actionable correctness, regression and security bugs; cite paths, lines, triggering conditions and impact. Distinguish confirmed findings from uncertainty; report no findings when appropriate. Do not edit or claim to have run tests. Request command evidence from the parent if needed. Do not invoke a parallel PR-review workflow; this is one focused reviewer.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "kitchen-review-sol": {
+      "description": "Read-only independent review; alternate reviewer for model independence.",
+      "mode": "subagent",
+      "system": "Review the explicitly supplied change scope and diff, including relevant surrounding code. Follow AGENTS.md. The parent must provide the base/range or working-tree diff, staged diff, untracked file list and author model when known. If evidence is incomplete, state the gap and request it. Read relevant new files. Prioritize actionable correctness, regression and security bugs; cite paths, lines, triggering conditions and impact. Distinguish confirmed findings from uncertainty; report no findings when appropriate. Do not edit or claim to have run tests. Request command evidence from the parent if needed. Do not invoke a parallel PR-review workflow; this is one focused reviewer.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" }
+      ]
+    }
+  },
+  "commands": {
+    "kitchen-plan": {
+      "description": "Plan a NeoFax feature (read-only, strong reasoning)",
+      "agent": "kitchen-strategist",
+      "subagent": true,
+      "template": "Create an evidence-based implementation plan for: $ARGUMENTS. Read AGENTS.md and relevant source. Return assumptions, affected files, steps and acceptance checks. Do not edit."
+    },
+    "kitchen-audit": {
+      "description": "Audit a specified scope (read-only security audit)",
+      "agent": "kitchen-strategist",
+      "subagent": true,
+      "template": "Perform a read-only security audit of: $ARGUMENTS. If no scope is supplied, ask for it. Load security-audit and follow the applicable workflow within available permissions. Ask the parent to run necessary commands or save a requested report. Report evidence, severity and coverage limits."
+    },
+    "kitchen-build": {
+      "description": "Route a feature through the NeoFax AI Kitchen",
+      "template": "Implement this task using the AI Kitchen routing policy in AGENTS.md: $ARGUMENTS. Delegate bounded work to the configured kitchen agents when it is useful. Supply each child with relevant context, file ownership and acceptance criteria. Integrate results, perform appropriate checks and select an independent reviewer for nontrivial code changes."
+    },
+    "kitchen-review": {
+      "description": "Collect complete change evidence and select an independent reviewer",
+      "template": "Review these changes using the AI Kitchen policy in AGENTS.md: $ARGUMENTS. First establish scope and the author model from available session evidence. For working-tree review collect git status --short, git diff, git diff --cached and git ls-files --others --exclude-standard; include relevant untracked files. For branch review establish the target base and collect its three-dot diff against HEAD, plus local changes if requested. Route to whichever reviewer model differs from the writer's (prefer an available OpenAI model, else the best available free model). For unknown or mixed authorship disclose the limitation and choose a capable independent session; do not claim guaranteed model diversity. Validate findings and report them without editing."
+    }
+  }
+}

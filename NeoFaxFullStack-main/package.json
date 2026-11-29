@@ -1,0 +1,23 @@
+{
+  "name": "neofax",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev --workspace=apps/backend\" \"npm run dev --workspace=apps/frontend\"",
+    "dev:frontend": "npm run dev --workspace=apps/frontend",
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "build": "npm run build --workspace=apps/frontend",
+    "lint": "npm run lint --workspace=apps/frontend",
+    "test": "npm test --workspace=apps/backend && npm test --workspace=apps/frontend",
+    "test:backend": "npm test --workspace=apps/backend",
+    "test:frontend": "npm test --workspace=apps/frontend",
+    "db:migrate": "npm run db:migrate --workspace=apps/backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
