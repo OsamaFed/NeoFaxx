@@ -115,17 +115,36 @@ gate.
 ## How the pieces connect
 
 - Browser → Next.js server action (`apps/frontend/actions/`) → server-only
-  `apps/frontend/lib/api.ts` → Express route → controller → service →
+  `apps/frontend/lib/server/api.ts` → Express route → controller → service →
   repository → PostgreSQL.
 - `fetchApi()` takes paths such as `/meals`; it appends `/api` itself.
 - The access token is held in an httpOnly cookie; `apps/frontend/proxy.ts` performs
-  refresh during render-time navigation, while `apps/frontend/lib/api.ts` retries an
+  refresh during render-time navigation, while `apps/frontend/lib/server/api.ts` retries an
   action once on 401.
 - Meal dates are calendar strings (`YYYY-MM-DD`). PostgreSQL `DATE` is parsed
   as a string, and the client's day comes from the `ClientDate` cookie — do not
   derive it with UTC slicing.
-- Copy lives in `apps/frontend/lib/i18n/dictionary.ts`; add keys to both locales. Arabic
-  switches the document to RTL.
+- Copy lives in `apps/frontend/lib/i18n/dictionary/`: add every key to both `en.ts`
+  and `ar.ts` (a test checks key parity). Arabic switches the document to RTL.
+
+## Frontend folder map and rules
+
+| Path | Purpose |
+| --- | --- |
+| `app/` | App Router routes, layouts and route handlers |
+| `actions/` | Server actions; the client's bridge to server modules |
+| `components/ui/` | Shared UI primitives and motion helpers |
+| `components/meals/scan/` | Barcode and nutrition-label scanning UI |
+| `lib/server/` | Server-only sessions, cookies, API client and action helpers |
+| `lib/nutrition/` | Pure calculations (also mirrored by the backend) |
+| `lib/i18n/dictionary/` | `en.ts`, `ar.ts` and the `index.ts` public facade |
+| `lib/date/`, `lib/validation/`, `lib/hooks/` | Date helpers, validation and client hooks |
+| `test/`, `e2e/` | Node logic tests and Playwright specs |
+
+- `lib/server` is server-only: never import it from a `"use client"` file. Call it
+  through `actions/` instead.
+- Copy lives in `lib/i18n/dictionary`; add keys to `en.ts` and `ar.ts` together.
+- `lib/nutrition` must stay pure (no server-only imports) because the backend mirrors it.
 
 ## Label scanning
 

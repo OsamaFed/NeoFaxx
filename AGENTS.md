@@ -44,18 +44,38 @@ npm ci
 ## Wiring and regression traps
 
 - Frontend API traffic normally flows through `apps/frontend/actions/` to
-  `apps/frontend/lib/api.ts`, then to `apps/backend/index.js`.
+  `apps/frontend/lib/server/api.ts`, then to `apps/backend/index.js`.
 - `fetchApi()` takes paths such as `/meals`, not `/api/meals`.
 - Render-time token refresh belongs in `apps/frontend/proxy.ts`, not Server Components.
 - New pages under `apps/frontend/app/(app)/` must call `requireGoals()` themselves.
 - Frontend API reads use `no-store`; the backend owns the per-user read cache.
 - Meal dates are calendar strings (`YYYY-MM-DD`). Use existing date helpers and
   the `ClientDate` cookie flow rather than UTC slicing.
-- English/Arabic copy lives in `apps/frontend/lib/i18n/dictionary.ts`.
+- English/Arabic copy lives in `apps/frontend/lib/i18n/dictionary/` (`en.ts`, `ar.ts`,
+  `index.ts`). Add keys to `en.ts` and `ar.ts` together.
 - shadcn is configured as `base-nova`, using `@base-ui/react`, not Radix.
 - Nutrition scanning configuration is in
   `apps/backend/src/services/scanProvider.js`.
 - The contact form setup is documented in `apps/frontend/CONTACT_SETUP.md`.
+
+## Frontend folder map and boundaries
+
+| Path (under `apps/frontend/`) | Purpose |
+| --- | --- |
+| `app/` | App Router routes, layouts and route handlers |
+| `actions/` | Server actions; the client's bridge to server modules |
+| `components/ui/` | Shared UI primitives and motion helpers |
+| `components/meals/scan/` | Barcode and nutrition-label scanning UI |
+| `lib/server/` | Server-only sessions, cookies, API client and action helpers |
+| `lib/nutrition/` | Pure calculations (mirrored by the backend) |
+| `lib/i18n/dictionary/` | `en.ts`, `ar.ts` and the `index.ts` public facade |
+| `lib/date/`, `lib/validation/`, `lib/hooks/` | Date helpers, validation and client hooks |
+| `test/`, `e2e/` | Node logic tests and Playwright specs |
+
+- `lib/server` is server-only: never import it from a `"use client"` file; use
+  `actions/` instead. `proxy.ts` may import the pure token/cookie helpers there.
+- Copy lives in `lib/i18n/dictionary`; add keys to `en.ts` and `ar.ts` together.
+- `lib/nutrition` must stay pure (no server-only imports) because the backend mirrors it.
 
 ## Frontend tooling
 
