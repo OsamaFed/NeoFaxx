@@ -4,9 +4,12 @@ Calorie and meal tracking platform with label scanning, recipes, goals, and a bi
 
 NeoFax is an npm workspace monorepo that contains two independently deployable applications: a Next.js frontend and an Express backend. Each application keeps its own lockfile and runtime configuration.
 
+The project is the author's first full-stack application with a separate backend, built as a hands-on learning journey through frontend development, API design, authentication, database migrations, testing, and deployment.
+
 ## Table of contents
 
 - [Overview](#overview)
+- [Project background](#project-background)
 - [Architecture](#architecture)
 - [Technology stack](#technology-stack)
 - [Repository layout](#repository-layout)
@@ -24,6 +27,20 @@ NeoFax is an npm workspace monorepo that contains two independently deployable a
 ## Overview
 
 NeoFax helps users log meals, track daily calories and macros against personalized goals, manage recipes, and scan nutrition labels from photos or barcodes. The interface is fully bilingual in English and Arabic with right-to-left layout support. Authentication uses short-lived access tokens in httpOnly cookies with refresh rotation, and meal dates are handled as calendar strings to avoid timezone drift.
+
+## Project background
+
+NeoFax is a personal learning project and the author's first full-stack application with a **separate backend**. Instead of relying on a framework that generates the API and the UI together, the project deliberately splits the system into two independently deployable services: a Next.js frontend and an Express API with its own database schema, migrations, and authentication layer.
+
+The project was built while learning full-stack development, so it documents the reasoning behind its decisions rather than only the final result. Several parts evolved from simpler implementations as the author studied the tradeoffs:
+
+- Authentication started as a single token and became a short-lived access token plus rotating refresh tokens stored in httpOnly cookies, with replay protection and encryption at rest.
+- Meal dates moved away from JavaScript `Date` arithmetic to calendar strings to avoid timezone and daylight-saving bugs.
+- Nutrition calculations started inside components and were extracted into pure modules that both the frontend and the backend can share and test.
+- The API grew a layered structure (route, controller, service, repository) as the number of endpoints and rules increased.
+- Tests were added around the behavior that was easiest to break: macro consistency, serving resizing, token rotation, migrations, and translation key parity.
+
+The result is not presented as a finished commercial product. It is a working, tested application that shows how the pieces fit together, what was learned along the way, and which practices the author now considers essential: migrations as explicit deploy steps, server-only modules, bilingual copy that cannot drift, and tests around the rules that matter.
 
 ## Architecture
 
@@ -233,6 +250,20 @@ Scanning is configured in `backend/src/services/scanProvider.js`. `SCAN_CHAIN` c
 NeoFax هي منصة لتتبع السعرات الحرارية والوجبات، مع مسح تسميات التغذية، وإدارة الوصفات، وأهداف غذائية، وواجهة ثنائية اللغة (إنجليزي/عربي) مع دعم اتجاه RTL.
 
 المشروع مبني كـ monorepo باستخدام npm workspaces، ويحتوي على تطبيقين مستقلين: واجهة Next.js وواجهة Express API. كل تطبيق يحتفظ بملف lockfile وإعدادات runtime الخاصة به.
+
+### خلفية المشروع
+
+NeoFax مشروع تعلم شخصي، وهو أول تطبيق full-stack للمؤلف مع **backend منفصل**. بدلاً من الاعتماد على إطار يولد الـ API والواجهة معاً، يقسم المشروع النظام عمداً إلى خدمتين قابلتين للنشر بشكل مستقل: واجهة Next.js وواجهة Express API لها مخطط قاعدة بيانات وmigrations وطبقة مصادقة خاصة بها.
+
+بُني المشروع أثناء تعلم تطوير الويب full-stack، لذلك يوثق أسباب القرارات لا النتيجة النهائية فقط. تطورت عدة أجزاء من تنفيذ أبسط أثناء دراسة المقايضات:
+
+- بدأت المصادقة بـ token واحد ثم أصبحت access token قصير العمر مع refresh tokens دوارة مخزنة في httpOnly cookies، مع حماية من replay وتشفير عند التخزين.
+- انتقلت تواريخ الوجبات من حسابات JavaScript `Date` إلى سلاسل تقويمية لتجنب أخطاء المناطق الزمنية والتوقيت الصيفي.
+- بدأت حسابات التغذية داخل المكونات ثم استُخرجت إلى وحدات نقية يمكن للواجهة والـ backend مشاركتها واختبارها.
+- نما الـ API إلى بنية طبقية (route، controller، service، repository) مع زيادة عدد النقاط والقواعد.
+- أضيفت اختبارات حول السلوك الأسهل في الكسر: اتساق الماكروز، تعديل الحصص، تدوير الرموز، الـ migrations، وتطابق مفاتيح الترجمة.
+
+النتيجة ليست منتجاً تجارياً مكتملاً، بل تطبيق عملي ومختبر يوضح كيف تتصل الأجزاء، وما تعلمه المؤلف أثناء الطريق، والممارسات التي يعتبرها الآن أساسية: الـ migrations كخطوة نشر صريحة، والوحدات server-only، والنصوص ثنائية اللغة التي لا يمكن أن تختلف، والاختبارات حول القواعد المهمة.
 
 ### التقنيات
 
