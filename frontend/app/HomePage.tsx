@@ -8,7 +8,7 @@ import { SocialLinks } from "@/components/layout/SocialLinks";
 
 const container = "mx-auto w-full max-w-md px-6 md:max-w-2xl md:px-8 lg:max-w-4xl";
 const glassCard =
-  "rounded-2xl border border-border/70 bg-card/60 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]";
+  "rounded-2xl border border-border/70 bg-card/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]";
 
 const ctaClass = "inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
