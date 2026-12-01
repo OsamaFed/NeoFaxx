@@ -11,6 +11,8 @@
 
 # testing
 **/coverage/
+**/test-results/
+**/playwright-report/
 
 # next.js
 **/.next/
@@ -53,8 +55,9 @@ env.md
 HarborApi.txt
 
 # local agent skills and editor tooling
-/.github/
 /.opencode/
+/frontend/AGENTS.md
+/frontend/CLAUDE.md
 .autohand/
 /.agents/
 /.claude/

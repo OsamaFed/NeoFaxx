@@ -2,7 +2,7 @@
 
 Calorie and meal tracking platform with label scanning, recipes, goals, and a bilingual English/Arabic (RTL) interface.
 
-NeoFax is an npm workspace monorepo that contains two independently deployable applications: a Next.js frontend and an Express backend. Each application keeps its own lockfile and runtime configuration.
+NeoFax is an npm workspace monorepo that contains two independently deployable applications: a Next.js frontend and an Express backend. Dependencies are installed once from the repository root through a single workspace lockfile, while each application keeps its own runtime configuration.
 
 The project is the author's first full-stack application with a separate backend, built as a hands-on learning journey through frontend development, API design, authentication, database migrations, testing, and deployment.
 
@@ -207,7 +207,7 @@ Run these from the directory shown; each project owns its scripts.
 
 GitHub Actions runs backend unit tests, the migration smoke test plus integration tests against a Postgres 16 service, and the frontend lint/typecheck/test/build set on every push and pull request (`.github/workflows/ci.yml`). Playwright specs (`frontend/e2e/`) are available via `npm run test:e2e` but are not part of CI.
 
-Dynamic pages use a 180-second browser page cache; identical active bottom-nav taps are no-ops. Date changes, local midnight, successful writes, and auth changes invalidate affected cached views. API reads remain `no-store`. Measurements and remaining freshness tradeoffs are documented in `CACHE_REVIEW.md`.
+Dynamic pages use a 180-second browser page cache; identical active bottom-nav taps are no-ops. Date changes, local midnight, successful writes, and auth changes invalidate affected cached views. API reads remain `no-store`.
 
 For browser tests, install Chromium with `npx playwright install chromium`, run both servers against a disposable database, and set `PW_BASE_URL` and `PW_API_URL` if they differ from ports 5000 and 8080. The navigation-cache spec must run against `next build && next start`, not `next dev`, and needs a disposable account in `PW_CACHE_EMAIL`. Repeated authentication across specs can exhaust the login rate limit; local production builds also lack Vercel's analytics script endpoints, which the recipe spec's strict console-error assertion reports. The restored browser suite therefore is not yet a reliable CI gate.
 
@@ -239,7 +239,6 @@ Scanning is configured in `backend/src/services/scanProvider.js`. `SCAN_CHAIN` c
 
 - `AGENTS.md` - repository conventions and wiring traps
 - `frontend/CONTACT_SETUP.md` - contact form and Web3Forms setup
-- `.opencode/AI_KITCHEN.md` - agent routing used for larger changes
 
 ---
 
@@ -384,4 +383,3 @@ GitHub Actions تشغّل backend unit tests، migration smoke test + integratio
 
 - `AGENTS.md` - repository conventions and wiring traps
 - `frontend/CONTACT_SETUP.md` - contact form and Web3Forms setup
-- `.opencode/AI_KITCHEN.md` - agent routing used for larger changes

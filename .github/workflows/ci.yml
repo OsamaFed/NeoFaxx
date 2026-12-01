@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend unit tests
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgres://localhost:5432/neofax_test?user=postgres
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+        working-directory: .
+      - name: Set an ephemeral test JWT secret
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: npm test
+
+  backend-migrations:
+    name: Migrations (Postgres 16)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_DB: neofax_ci
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+        working-directory: .
+      - name: Create the disposable test database
+        run: psql -h localhost -U postgres -c "CREATE DATABASE neofax_test"
+      - name: Apply migrations
+        env:
+          DATABASE_URL: postgres://localhost:5432/neofax_ci?user=postgres
+        run: npm run db:migrate
+      - name: Re-apply migrations (idempotence)
+        env:
+          DATABASE_URL: postgres://localhost:5432/neofax_ci?user=postgres
+        run: npm run db:migrate
+      - name: Integration tests
+        env:
+          # The wrapper rejects identical app/test targets. The session-version
+          # test scopes DATABASE_URL to the disposable target before importing db.js.
+          DATABASE_URL: postgres://localhost:5432/neofax_ci?user=postgres
+          TEST_DATABASE_URL: postgres://localhost:5432/neofax_test?user=postgres
+        run: npm run test:integration
+
+  frontend:
+    name: Frontend checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+        working-directory: .
+      - run: npm run lint
+      - run: npx next typegen
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run build
+        env:
+          # Server modules read API_URL while pages are collected; the deployed
+          # runtime still uses its own value. Without this the build fails.
+          API_URL: http://localhost:8080
+      - name: Lighthouse CI (performance budget)
+        env:
+          API_URL: http://localhost:8080
+        run: npm run lhci
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: frontend/.lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: ignore

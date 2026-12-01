@@ -1,7 +1,7 @@
 # NeoFax frontend (`frontend`)
 
 Next.js App Router app for NeoFax. Setup, environment variables and the full
-list of commands live in the [root README](../../README.md); this file only covers
+list of commands live in the [root README](../README.md); this file only covers
 project-specific notes.
 
 ## Commands
@@ -34,7 +34,7 @@ Copy `.env.example` to `.env.local`. `API_URL` must be the backend origin
 - Folder map: `app/` routes, `actions/` server actions, `components/ui/` shared UI,
   `components/meals/scan/` scanners, `lib/` server, nutrition, i18n, date,
   validation and hooks helpers, `test/` logic tests, `e2e/` Playwright specs.
-- `../../AGENTS.md` documents the wiring and the regression traps in detail.
+- `../AGENTS.md` documents the wiring and the regression traps in detail.
 
 This project uses the Next.js App Router with React 19, Tailwind CSS 4 and
 Base UI (not Radix) — read the relevant guide in `node_modules/next/dist/docs/`
