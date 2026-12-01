@@ -4,7 +4,7 @@ import { runMigrations } from "../src/db/migrate.js"
 const USAGE = `Usage: node scripts/migrate.js [options]
 
 Options:
-  --dir=<path>    Directory containing migration files (default: apps/backend/db/migrations)
+  --dir=<path>    Directory containing migration files (default: backend/db/migrations)
   --schema=<name> Target database schema (default: public)
   --help          Show this help message
 `

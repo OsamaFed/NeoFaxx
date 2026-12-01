@@ -4,7 +4,7 @@ The `/contact` page submits directly from the browser to Web3Forms using plain
 `fetch`. No contact messages are saved in the NeoFax application database.
 
 1. Create a Web3Forms form for the owner's Gmail address and confirm the address.
-2. Set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in the ignored `apps/frontend/.env.local` for
+2. Set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in the ignored `frontend/.env.local` for
    local development and in Vercel's environment settings for Preview and
    Production. Restart the frontend after changing local environment variables;
    redeploy Vercel after changing its environment settings. The access key is

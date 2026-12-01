@@ -1,4 +1,4 @@
-// Mirrors apps/frontend/lib/nutrition/mealServing.ts. This only verifies a client-computed resize;
+// Mirrors frontend/lib/nutrition/mealServing.ts. This only verifies a client-computed resize;
 // it never replaces the submitted nutrition with server-computed values.
 export function isServingResize(existing, next) {
   const baseSize = Number(existing.serving_size ?? 1)

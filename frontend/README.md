@@ -1,4 +1,4 @@
-# NeoFax frontend (`apps/frontend`)
+# NeoFax frontend (`frontend`)
 
 Next.js App Router app for NeoFax. Setup, environment variables and the full
 list of commands live in the [root README](../../README.md); this file only covers

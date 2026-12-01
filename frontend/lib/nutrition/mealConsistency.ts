@@ -1,6 +1,6 @@
 /*
  * Keep constants, evaluation order and boundaries in sync with
- * apps/backend/src/utils/mealConsistency.js. Goals use the stricter macroMatch.ts rule.
+ * backend/src/utils/mealConsistency.js. Goals use the stricter macroMatch.ts rule.
  */
 
 export const NORMAL_MAX_PERCENT = 10;

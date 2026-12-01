@@ -3,7 +3,7 @@ import type { TranslationKey } from "@/lib/i18n/dictionary";
 
 type Translate = (key: TranslationKey, vars?: Record<string, string | number>) => string;
 
-// Keep tolerance and energy factors in sync with apps/backend/src/utils/validation.js.
+// Keep tolerance and energy factors in sync with backend/src/utils/validation.js.
 export const MACRO_TOLERANCE_PERCENT = 0.02;
 export const MIN_TOLERANCE_KCAL = 10;
 type MacroField = "protein" | "carbs" | "fat";

@@ -1,5 +1,5 @@
 // The single table of calorie/macro consistency vectors, used by both
-// apps/backend/test/mealConsistency.test.js and apps/frontend/test/mealConsistency.test.ts so the
+// backend/test/mealConsistency.test.js and frontend/test/mealConsistency.test.ts so the
 // two implementations cannot drift apart without a test failing on one side.
 //
 // Plain data only: no imports, so both runtimes can read it as-is.

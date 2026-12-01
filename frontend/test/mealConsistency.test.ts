@@ -11,7 +11,7 @@ import {
   SUGGESTION_VECTORS,
 } from "../../backend/test/mealConsistencyVectors.js";
 
-// These run the same table as apps/backend/test/mealConsistency.test.js. A drift between
+// These run the same table as backend/test/mealConsistency.test.js. A drift between
 // the two implementations fails here or there, never silently in production.
 
 for (const vector of CONSISTENCY_VECTORS) {

@@ -32,7 +32,7 @@ export const macroGrams = (label) =>
     .nonnegative(`${label} must be zero or positive`)
     .max(MAX_MACRO_GRAMS, `${label} cannot exceed ${MAX_MACRO_GRAMS}`)
 
-// Keep keys in sync with apps/frontend/lib/nutrition/micronutrients.ts; reject arbitrary JSON keys and magnitudes.
+// Keep keys in sync with frontend/lib/nutrition/micronutrients.ts; reject arbitrary JSON keys and magnitudes.
 // The loose cap permits supplement-scale doses while bounding direct-API input.
 const KNOWN_MICRONUTRIENTS = [
   "saturatedFat",
@@ -126,7 +126,7 @@ export const dateRangeParamSchema = z
     message: "Start date must be on or before end date"
   })
 
-// Bound input before upstream URL interpolation and caching; mirrored in apps/frontend/actions/food.ts.
+// Bound input before upstream URL interpolation and caching; mirrored in frontend/actions/food.ts.
 export const barcodeParamSchema = z.object({
   barcode: z
     .string()

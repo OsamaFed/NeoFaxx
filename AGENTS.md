@@ -2,8 +2,8 @@
 
 ## Repository layout
 
-- `apps/frontend/`: Next.js App Router frontend.
-- `apps/backend/`: Express 5 API and PostgreSQL migrations.
+- `frontend/`: Next.js App Router frontend.
+- `backend/`: Express 5 API and PostgreSQL migrations.
 - `package.json`: root npm workspace scripts.
 - `.github/workflows/ci.yml`: backend and frontend CI.
 
@@ -22,45 +22,45 @@ npm ci
 | Backend only | `npm run dev:backend` |
 | Apply migrations | `npm run db:migrate` |
 | Backend unit tests | `npm run test:backend` |
-| Backend integration tests | `npm run test:integration --workspace=apps/backend` |
+| Backend integration tests | `npm run test:integration --workspace=backend` |
 | Frontend unit tests | `npm run test:frontend` |
 | Frontend lint | `npm run lint` |
-| Frontend typecheck | `cd apps/frontend && npx next typegen && npx tsc --noEmit` |
+| Frontend typecheck | `cd frontend && npx next typegen && npx tsc --noEmit` |
 | Production build | `npm run build` |
-| Frontend E2E tests | `npm run test:e2e --workspace=apps/frontend` |
+| Frontend E2E tests | `npm run test:e2e --workspace=frontend` |
 
 ## Configuration
 
-- Backend dotenv loading is relative to `apps/backend/`. The app can be started
+- Backend dotenv loading is relative to `backend/`. The app can be started
   through `npm run dev:backend` from the root.
-- `apps/backend/.env` requires `DATABASE_URL`, `JWT_SECRET`, a different
+- `backend/.env` requires `DATABASE_URL`, `JWT_SECRET`, a different
   `JWT_REFRESH_SECRET`, and `TOKEN_REPLAY_ENCRYPTION_KEY`.
-- `apps/frontend/.env.local` requires `API_URL` without the `/api` suffix.
-- Schema changes live in `apps/backend/db/migrations/`.
-- Backend unit tests live in `apps/backend/test/*.test.js`.
-- Frontend logic tests live in `apps/frontend/test/*.test.ts`.
-- Playwright specs live in `apps/frontend/e2e/`.
+- `frontend/.env.local` requires `API_URL` without the `/api` suffix.
+- Schema changes live in `backend/db/migrations/`.
+- Backend unit tests live in `backend/test/*.test.js`.
+- Frontend logic tests live in `frontend/test/*.test.ts`.
+- Playwright specs live in `frontend/e2e/`.
 
 ## Wiring and regression traps
 
-- Frontend API traffic normally flows through `apps/frontend/actions/` to
-  `apps/frontend/lib/server/api.ts`, then to `apps/backend/index.js`.
+- Frontend API traffic normally flows through `frontend/actions/` to
+  `frontend/lib/server/api.ts`, then to `backend/index.js`.
 - `fetchApi()` takes paths such as `/meals`, not `/api/meals`.
-- Render-time token refresh belongs in `apps/frontend/proxy.ts`, not Server Components.
-- New pages under `apps/frontend/app/(app)/` must call `requireGoals()` themselves.
+- Render-time token refresh belongs in `frontend/proxy.ts`, not Server Components.
+- New pages under `frontend/app/(app)/` must call `requireGoals()` themselves.
 - Frontend API reads use `no-store`; the backend owns the per-user read cache.
 - Meal dates are calendar strings (`YYYY-MM-DD`). Use existing date helpers and
   the `ClientDate` cookie flow rather than UTC slicing.
-- English/Arabic copy lives in `apps/frontend/lib/i18n/dictionary/` (`en.ts`, `ar.ts`,
+- English/Arabic copy lives in `frontend/lib/i18n/dictionary/` (`en.ts`, `ar.ts`,
   `index.ts`). Add keys to `en.ts` and `ar.ts` together.
 - shadcn is configured as `base-nova`, using `@base-ui/react`, not Radix.
 - Nutrition scanning configuration is in
-  `apps/backend/src/services/scanProvider.js`.
-- The contact form setup is documented in `apps/frontend/CONTACT_SETUP.md`.
+  `backend/src/services/scanProvider.js`.
+- The contact form setup is documented in `frontend/CONTACT_SETUP.md`.
 
 ## Frontend folder map and boundaries
 
-| Path (under `apps/frontend/`) | Purpose |
+| Path (under `frontend/`) | Purpose |
 | --- | --- |
 | `app/` | App Router routes, layouts and route handlers |
 | `actions/` | Server actions; the client's bridge to server modules |
@@ -79,8 +79,8 @@ npm ci
 
 ## Frontend tooling
 
-Before frontend code changes, follow `apps/frontend/CLAUDE.md` and read the
-relevant installed Next.js guide in `apps/frontend/node_modules/next/dist/docs/`.
+Before frontend code changes, follow `frontend/CLAUDE.md` and read the
+relevant installed Next.js guide in `frontend/node_modules/next/dist/docs/`.
 The managed rules block is restored by `next dev`; do not remove it.
 
 ## Repository practices

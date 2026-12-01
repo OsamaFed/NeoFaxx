@@ -1,6 +1,6 @@
 import { AppError } from "./errors.js"
 
-// Keep constants, evaluation order and boundaries in sync with apps/frontend/lib/nutrition/mealConsistency.ts.
+// Keep constants, evaluation order and boundaries in sync with frontend/lib/nutrition/mealConsistency.ts.
 // Meal warnings can be confirmed; goals and registration must retain strict validateMacros().
 export const NORMAL_MAX_PERCENT = 10
 export const WARNING_MAX_PERCENT = 20

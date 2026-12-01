@@ -8,8 +8,8 @@ Each app keeps its own lockfile and runtime configuration.
 
 | Directory | What it is | Dev port |
 | --- | --- | --- |
-| `apps/frontend/` | Next.js App Router frontend (React 19, Tailwind 4, Base UI) | **5000** |
-| `apps/backend/` | Express 5 API (ESM, pg-promise, PostgreSQL) | **8080** |
+| `frontend/` | Next.js App Router frontend (React 19, Tailwind 4, Base UI) | **5000** |
+| `backend/` | Express 5 API (ESM, pg-promise, PostgreSQL) | **8080** |
 
 ## Requirements
 
@@ -35,23 +35,23 @@ createdb neofax
 Copy the committed templates and fill them in:
 
 ```bash
-cp apps/backend/.env.example apps/backend/.env
-cp apps/frontend/.env.example apps/frontend/.env.local
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env.local
 ```
 
-`apps/backend/.env` requires `DATABASE_URL`, `JWT_SECRET` and `JWT_REFRESH_SECRET`; the
+`backend/.env` requires `DATABASE_URL`, `JWT_SECRET` and `JWT_REFRESH_SECRET`; the
 two JWT secrets must be different or the server refuses to start. Set
 `TOKEN_REPLAY_ENCRYPTION_KEY` as well — it encrypts refresh tokens at rest.
 Optional Google Sign-In and label-scanning keys are documented inline in the
 example file.
 
-`apps/frontend/.env.local` requires `API_URL` (backend origin **without** `/api`).
+`frontend/.env.local` requires `API_URL` (backend origin **without** `/api`).
 Session cookies are always `secure`, so use `localhost` or an HTTPS preview;
 a plain-HTTP remote hostname will not keep a session.
 
 ### Database migrations
 
-Schema changes live in `apps/backend/db/migrations/` and are applied by a small runner:
+Schema changes live in `backend/db/migrations/` and are applied by a small runner:
 
 ```bash
 npm run db:migrate
@@ -94,7 +94,7 @@ Run these from the directory shown; each project owns its scripts.
 GitHub Actions runs backend unit tests, the migration smoke test plus
 integration tests against a Postgres 16 service, and the frontend
 lint/typecheck/test/build set on every push and pull request
-(`.github/workflows/ci.yml`). Playwright specs (`apps/frontend/e2e/`) are available via
+(`.github/workflows/ci.yml`). Playwright specs (`frontend/e2e/`) are available via
 `npm run test:e2e` but are not part of CI.
 
 Dynamic pages use a 180-second browser page cache; identical active bottom-nav
@@ -114,17 +114,17 @@ gate.
 
 ## How the pieces connect
 
-- Browser → Next.js server action (`apps/frontend/actions/`) → server-only
-  `apps/frontend/lib/server/api.ts` → Express route → controller → service →
+- Browser → Next.js server action (`frontend/actions/`) → server-only
+  `frontend/lib/server/api.ts` → Express route → controller → service →
   repository → PostgreSQL.
 - `fetchApi()` takes paths such as `/meals`; it appends `/api` itself.
-- The access token is held in an httpOnly cookie; `apps/frontend/proxy.ts` performs
-  refresh during render-time navigation, while `apps/frontend/lib/server/api.ts` retries an
+- The access token is held in an httpOnly cookie; `frontend/proxy.ts` performs
+  refresh during render-time navigation, while `frontend/lib/server/api.ts` retries an
   action once on 401.
 - Meal dates are calendar strings (`YYYY-MM-DD`). PostgreSQL `DATE` is parsed
   as a string, and the client's day comes from the `ClientDate` cookie — do not
   derive it with UTC slicing.
-- Copy lives in `apps/frontend/lib/i18n/dictionary/`: add every key to both `en.ts`
+- Copy lives in `frontend/lib/i18n/dictionary/`: add every key to both `en.ts`
   and `ar.ts` (a test checks key parity). Arabic switches the document to RTL.
 
 ## Frontend folder map and rules
@@ -148,7 +148,7 @@ gate.
 
 ## Label scanning
 
-Scanning is configured in `apps/backend/src/services/scanProvider.js`. `SCAN_CHAIN`
+Scanning is configured in `backend/src/services/scanProvider.js`. `SCAN_CHAIN`
 controls the failover order and `SCAN_PROVIDER` pins one provider. The default
 chain uses the free TokenHarbor path first and can fall back to a **paid**
 OpenRouter call; check that before enabling scanning in production.
@@ -156,5 +156,5 @@ OpenRouter call; check that before enabling scanning in production.
 ## Further reading
 
 - `AGENTS.md` — repository conventions and wiring traps
-- `apps/frontend/CONTACT_SETUP.md` — contact form / Web3Forms setup
+- `frontend/CONTACT_SETUP.md` — contact form / Web3Forms setup
 - `.opencode/AI_KITCHEN.md` — agent routing used for larger changes

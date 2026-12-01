@@ -3,7 +3,7 @@ import { AppError } from "./errors.js"
 
 const MACRO_WARNING_MIN_CALORIES = 20
 
-// Strict macro rule; keep in sync with apps/frontend/lib/nutrition/macroMatch.ts, not the meal warning bands.
+// Strict macro rule; keep in sync with frontend/lib/nutrition/macroMatch.ts, not the meal warning bands.
 export const MACRO_TOLERANCE_PERCENT = 0.02
 
 export function macrosAreAllZero({ calories, protein, carbs, fat }) {
